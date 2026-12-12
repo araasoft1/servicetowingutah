@@ -91,8 +91,7 @@ export default function Footer() {
         <a
           href={business.credit.href}
           target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 self-start hover:underline sm:self-auto"
+          className="flex hover:-translate-y-1 duration-150 p-2 hover:scale-[1.05] rounded-lg bg-black text-white items-center text-xl font-semibold gap-3 self-start hover:underline sm:self-auto"
         >
           <span>{business.credit.label}</span>
           <Image
@@ -100,7 +99,7 @@ export default function Footer() {
             alt="Araasoft"
             width={business.credit.logo.width}
             height={business.credit.logo.height}
-            className="h-14 w-auto"
+            className="h-9 w-auto"
             sizes="120px"
           />
         </a>
