@@ -91,7 +91,7 @@ export default function Footer() {
         <a
           href={business.credit.href}
           target="_blank"
-          className="flex hover:-translate-y-1 duration-150 p-2 hover:scale-[1.05] rounded-lg bg-black text-white items-center text-xl font-semibold gap-3 self-start hover:underline sm:self-auto"
+          className="flex hidden hover:-translate-y-1 duration-150 p-2 hover:scale-[1.05] rounded-lg bg-black text-white items-center text-xl font-semibold gap-3 self-start hover:underline sm:self-auto"
         >
           <span>{business.credit.label}</span>
           <Image
