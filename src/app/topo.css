@@ -1,0 +1,15 @@
+/* Locations band texture.
+ *
+ * A contour-line pattern drawn on a 600x600 tile, recoloured to the site palette:
+ * navy strokes at low opacity over #eeeeee, so it reads as paper texture rather
+ * than decoration. Seamless because every contour ring is centred on a tile
+ * corner or on the tile centre.
+ *
+ * Source artwork: public/patterns/topography.svg
+ */
+.topo-bg {
+  background-color: #eeeeee;
+  background-image: url("/patterns/topography.svg");
+  background-size: 600px 600px;
+  background-repeat: repeat;
+}

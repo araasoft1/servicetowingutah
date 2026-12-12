@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./theme.css";
+@import "./topo.css";
+
+/* daisyUI — theme mapped to the site palette */
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "towtruck";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #eeeeee;
+  --color-base-200: #e6e6e6;
+  --color-base-300: #dcdcdc;
+  --color-base-content: #000000;
+
+  --color-primary: #2d3c59;
+  --color-primary-content: #eeeeee;
+  --color-secondary: #e45a08;
+  --color-secondary-content: #000000;
+  --color-accent: #eeeeee;
+  --color-accent-content: #2d3c59;
+  --color-neutral: #000000;
+  --color-neutral-content: #eeeeee;
+
+  --color-info: #2d3c59;
+  --color-info-content: #eeeeee;
+  --color-success: #2d3c59;
+  --color-success-content: #eeeeee;
+  --color-warning: #e45a08;
+  --color-warning-content: #000000;
+  --color-error: #e45a08;
+  --color-error-content: #000000;
+
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 16px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* shadcn token names mapped onto the site palette */
+@theme inline {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-black);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-black);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-black);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary-foreground: var(--color-black);
+  --color-muted: #e6e6e6;
+  --color-muted-foreground: #3a3a3a;
+  --color-accent: #e6e6e6;
+  --color-accent-foreground: var(--color-primary);
+  --color-destructive: var(--color-secondary);
+  --color-border: rgb(0 0 0 / 0.15);
+  --color-input: rgb(0 0 0 / 0.2);
+  --color-ring: var(--color-primary);
+
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
