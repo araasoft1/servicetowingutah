@@ -20,7 +20,9 @@ const drawerLinks = [
 ];
 
 const serviceCards = [
-  { href: "/services", label: "All services", image: "/images/photos/winter-loading.webp" },
+  { href: "services/accident-recovery", 
+    label: "Accident Recovery", 
+    image: "/images/photos/winter-loading.webp" },
   {
     href: "/services/luxury-vintage",
     label: "Luxury & Vintage",
