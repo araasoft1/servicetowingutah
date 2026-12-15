@@ -11,7 +11,7 @@ export default function CityCards() {
   return (
     <Section id="cities" tone="light">
       <Container>
-        <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+        <div className="grid grid-cols-3 gap-3 sm:gap-5">
           {cities.map((city) => (
             <Link
               key={city.slug}
@@ -23,18 +23,18 @@ export default function CityCards() {
                   src={city.image}
                   alt={`Towing in ${city.name}, Utah`}
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  sizes="(max-width: 640px) 30vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
               </span>
-              <span className="flex items-center justify-between gap-3 p-5 sm:p-6">
-                <span className="text-body font-black uppercase leading-tight">
+              <span className="flex items-center justify-between gap-1.5 p-2.5 sm:gap-3 sm:p-6">
+                <span className="text-[0.8rem] font-black uppercase leading-tight sm:text-body">
                   {city.name}
                 </span>
                 <ArrowUpRight
                   size={22}
                   weight="bold"
-                  className="text-secondary transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="h-4 w-4 shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 sm:h-[22px] sm:w-[22px]"
                   aria-hidden="true"
                 />
               </span>
