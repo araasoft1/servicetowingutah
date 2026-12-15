@@ -285,7 +285,7 @@ export default function Navbar() {
               }`}
             >
               <div className="overflow-hidden rounded-panel border border-black/10 bg-black/15 shadow-pill">
-                <div className="grid grid-cols-5 gap-px">
+                <div className={menu === "services" ? "grid grid-cols-5 gap-px" : "grid grid-cols-4 gap-px"}>
                   {(menu === "services" ? serviceCards : locationCards).map((card) => (
                     <Link
                       key={card.label}
@@ -297,7 +297,7 @@ export default function Navbar() {
                         src={card.image}
                         alt=""
                         fill
-                        sizes="25vw"
+                        sizes={menu === "services" ? "(max-width: 1024px) 100vw, 20vw" : "(max-width: 1024px) 100vw, 25vw"}
                         className="object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
                       />
                       <span
