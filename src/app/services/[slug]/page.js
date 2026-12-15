@@ -74,7 +74,7 @@ export default async function ServicePage({ params }) {
         {...(ctaLabels[service.slug] || {})}
       />
       <ServiceBody service={service} content={content} />
-      <Services heading={`Other services`} />
+      <Services heading="What we do" />
       <Locations heading="Where we work" />
     </>
   );

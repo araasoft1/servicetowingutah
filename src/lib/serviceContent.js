@@ -1,58 +1,10 @@
 import { business } from "@/lib/business";
+import { accidentContent } from "./accidentContent";
 
 const PHONE = { text: business.phoneDisplay, href: business.phoneHref };
 
 export const serviceContent = {
-  "accident-recovery": {
-    title: "Accident Recovery & Towing in Northern Utah",
-    metaTitle: "Accident Recovery & Towing in Bluffdale & Draper, UT",
-    metaDescription:
-      "Post-collision towing, winch-outs and vehicle recovery along the I-15 corridor. Call (801) 900-3869 and we will explain where your vehicle goes before it moves.",
-    heroPhoto: "/images/photos/sedan-street-flatbed.webp",
-    heroAlt: "White sedan secured on a flatbed after a recovery in a suburban street",
-    bodyPhoto: "/images/photos/pickup-roadside.webp",
-    bodyAlt: "Pickup loaded on a Service Towing Utah flatbed at the side of a road",
-    intro: [
-      "An accident is rarely over when the cars stop moving. Someone has to decide where the vehicle goes, whether it rolls, and how everyone gets home. Once the police and any medical needs are handled, that is the part we take off your hands.",
-      "We recover and transport collision-damaged cars, trucks and SUVs along the I-15 corridor between Draper and Spanish Fork, day or night. You speak with the crew who loads the vehicle, and you know the plan before it moves.",
-    ],
-    servicesHeading: "What accident recovery covers",
-    services: [
-      "Post-collision transport on a flatbed, including vehicles that will not roll or steer",
-      "Winch-outs and recovery from shoulders, ditches, snowbanks and parking structures",
-      "Coordination with the repair shop, dealership or storage location you choose",
-      "Photographs and a clear description of the vehicle's condition before it moves",
-      "Roadside help and winch-outs for cars that cannot be driven further",
-    ],
-    notes: [
-      {
-        title: "Where will my vehicle go",
-        text: "That is your decision, not ours. Tell dispatch the shop or dealership you want it delivered to. If you have not chosen one yet, or the shop is closed, we can explain the after-hours storage arrangements and any cost before you commit to them.",
-      },
-      {
-        title: "Insurance and paperwork",
-        text: "With your permission we can share invoices, recovery details and storage information with your adjuster so the claim does not stall on missing documentation. Your insurer decides what is covered and what is not; we cannot make that call for you.",
-      },
-      {
-        title: "Getting home",
-        text: "Ask about passenger seating in the truck. If there is no room, we can help arrange a ride, and any separate ride cost is explained first rather than added afterwards.",
-      },
-    ],
-    faqs: [
-      {
-        q: "I just crashed on I-15 near Draper. What do I do first?",
-        a: "Follow the instructions of the responding officers and take care of anyone who is hurt. Once the scene is safe and the vehicle can be moved, call dispatch with your location, the vehicle's year, make and model, whether it rolls, and where you want it taken.",
-      },
-      {
-        q: "Will my insurance cover the tow?",
-        a: "Often, yes, depending on your policy and the circumstances. Your insurer makes that determination. We can provide the invoice, recovery notes and storage details your adjuster needs, and on qualifying accident tows we can bill the insurer directly with your permission.",
-      },
-      {
-        q: "Can you recover a car that slid off the road?",
-        a: "In most cases, yes. Tell dispatch what the vehicle is sitting in, whether it is against a barrier, and whether all four wheels still turn. That determines the equipment needed and whether a winch-out is enough or the vehicle has to be lifted.",
-      },
-    ],
-  },
+  "accident-recovery": accidentContent,
 
   "luxury-vintage": {
     title: "Luxury & Vintage Car Towing in Utah",
