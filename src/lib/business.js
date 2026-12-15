@@ -65,8 +65,8 @@ export const business = {
     ],
   },
   whyUs: {
-    title: "When you’re calling for someone you love",
-    body: "When your teenager calls from the side of I-15, you want to know who’s coming, when they’ll arrive and what happens next. We can coordinate with the driver, share an estimated arrival time and keep you updated with their permission. We expect our operators to arrive looking professional, speak respectfully and take time to explain the next step.",
+    title: "When someone you love needs a tow",
+    body: "When your teenager calls from the side of I-15, you want to know who’s coming,\n\n\n when they’ll arrive and what happens next. We can coordinate with the driver, share an estimated arrival time and keep you updated with their permission. We expect our operators to arrive looking professional, speak respectfully and take time to explain the next step.",
   },
   services: [
     {
