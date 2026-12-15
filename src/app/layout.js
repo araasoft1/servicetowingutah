@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -52,6 +53,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={roboto.variable} data-scroll-behavior="smooth">
+      <Analytics />
       <body>
         <a
           href="#main"
