@@ -18,7 +18,7 @@ const description =
 export const metadata = {
   metadataBase: new URL(business.siteUrl),
   title: {
-    default: "24/7 Towing in Bluffdale, UT | Service Towing Utah",
+    default: "Towing in Bluffdale, UT | Service Towing Utah",
     template: "%s | Service Towing Utah",
   },
   description,
@@ -28,14 +28,14 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: business.name,
-    title: "24/7 Towing in Bluffdale, UT | Service Towing Utah",
+    title: "Towing in Bluffdale, UT | Service Towing Utah",
     description,
     url: "/",
     images: [business.ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "24/7 Towing in Bluffdale, UT | Service Towing Utah",
+    title: "Towing in Bluffdale, UT | Service Towing Utah",
     description,
     images: [business.ogImage.url],
   },

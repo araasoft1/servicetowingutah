@@ -14,6 +14,12 @@ const nextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/services/flatbed-ev-luxury", destination: "/services/luxury-vintage", permanent: true },
+      { source: "/services/commercial-fleet", destination: "/services/commercial", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

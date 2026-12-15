@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        title="24/7 towing in Bluffdale, Utah"
-        description="Flatbed towing, accident recovery and roadside help, day or night, from our yard on 14600 South."
+        title="Towing in Bluffdale, Utah"
+        description="Flatbed towing, accident recovery and roadside help for luxury, electric and everyday vehicles, day or night, along the I-15 corridor."
       />
       <HomeAbout />
       <Testimonials />

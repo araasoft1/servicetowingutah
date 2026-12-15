@@ -1,5 +1,6 @@
 import AboutIntro from "@/components/sections/AboutIntro";
 import Story from "@/components/sections/Story";
+import WhyUs from "@/components/sections/WhyUs";
 import Testimonials from "@/components/sections/Testimonials";
 import Gallery from "@/components/sections/Gallery";
 import Services from "@/components/sections/Services";
@@ -9,7 +10,7 @@ import { pageMeta } from "@/lib/business";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "A locally owned towing company based in Bluffdale, Utah, on call 24 hours a day for drivers across the Salt Lake Valley.",
+    "A locally owned towing company based in Bluffdale, Utah, on call day and night for drivers across the Salt Lake Valley.",
   path: "/about",
 });
 
@@ -18,6 +19,7 @@ export default function AboutPage() {
     <>
       <AboutIntro />
       <Story />
+      <WhyUs />
       <Testimonials />
       <Gallery />
       <Services />

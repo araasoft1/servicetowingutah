@@ -14,33 +14,43 @@ const emptySubscribe = () => () => {};
 const drawerLinks = [
   { href: "/", label: "Home", isActive: (path) => path === "/" },
   { href: "/services", label: "Services", isActive: (path) => path.startsWith("/services") },
-  { href: "/#locations", label: "Locations", isActive: (path) => path.startsWith("/service-areas") },
+  { href: "/locations", label: "Locations", isActive: (path) => path.startsWith("/locations") || path.startsWith("/service-areas") },
   { href: "/about", label: "About", isActive: (path) => path === "/about" },
   { href: "/contact", label: "Contact us", isActive: (path) => path === "/contact" },
 ];
 
-const serviceItems = [
-  { href: "/services", label: "All services" },
-  ...business.services.map((service) => ({
-    href: `/services/${service.slug}`,
-    label: service.name,
-  })),
+const serviceCards = [
+  { href: "/services", label: "All services", image: "/images/photos/winter-loading.webp" },
+  {
+    href: "/services/luxury-vintage",
+    label: "Luxury & Vintage",
+    image: "/images/photos/mustang-flatbed.webp",
+  },
+  {
+    href: "/services/ev",
+    label: "EV towing",
+    image: "/images/photos/suv-flatbed-station.webp",
+  },
+  {
+    href: "/services/roadside-assistance",
+    label: "Roadside assistance",
+    image: "/images/photos/pickup-roadside.webp",
+  },
+  {
+    href: "/services/commercial",
+    label: "Commercial & fleet",
+    image: "/images/photos/fleet-yard-flatbeds.webp",
+  },
 ];
 
-const cityImages = {
-  bluffdale: "/images/photos/red-pickup-driveway.jpg",
-  draper: "/images/photos/jeep-flatbed.jpg",
-  "spanish-fork": "/images/photos/flatbed-mountains.jpg",
-};
-
 const locationCards = [
-  { href: "/#locations", label: "All locations", image: "/images/photos/fleet-sunset.jpg" },
+  { href: "/locations", label: "All locations", image: "/images/locations/all-locations.webp" },
   ...business.cities
     .filter((city) => city.slug)
     .map((city) => ({
       href: `/service-areas/${city.slug}`,
       label: city.name,
-      image: cityImages[city.slug] || "/images/photos/night-recovery.jpg",
+      image: city.image,
     })),
 ];
 
@@ -51,60 +61,27 @@ const navLinkClass = (active, transparent) =>
       : "hover:underline"
   } ${transparent ? "text-white" : "text-black"}`;
 
-function Dropdown({ label, href, items, transparent, active }) {
-  return (
-    <div className="group relative">
-      <Link href={href} aria-current={active ? "page" : undefined} className={`flex items-center gap-1.5 ${navLinkClass(active, transparent)}`}>
-        {label}
-        <CaretDown size={10} weight="bold" aria-hidden="true" />
-      </Link>
-
-      <div className="pointer-events-none invisible absolute left-0 top-full z-50 w-[280px] pt-2 opacity-0 transition duration-150 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-        <ul className="max-h-[70vh] overflow-y-auto rounded-panel border border-black/10 bg-white p-2 shadow-pill">
-          {items.map((item) => (
-            <li key={item.label}>
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  className="relative flex items-center px-3 py-2.5 text-left text-body-sm text-black transition-colors hover:bg-black/5"
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-0.5 w-[80%] bg-secondary"
-                  />
-                </Link>
-              ) : (
-                <span className="flex items-center px-3 py-2.5 text-left text-body-sm text-black/45">
-                  {item.label}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
+const menuTriggerClass = (active, transparent) =>
+  `flex items-center gap-1.5 ${navLinkClass(active, transparent)}`;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [locationsOpen, setLocationsOpen] = useState(false);
+  const [menu, setMenu] = useState(null);
   const closeTimer = useRef(null);
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const pathname = usePathname();
   const isHome = pathname === "/";
   const transparent = isHome && !scrolled;
 
-  const openLocations = () => {
+  const openMenu = (name) => {
     clearTimeout(closeTimer.current);
-    setLocationsOpen(true);
+    setMenu(name);
   };
 
-  const closeLocations = () => {
+  const closeMenu = () => {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setLocationsOpen(false), 180);
+    closeTimer.current = setTimeout(() => setMenu(null), 180);
   };
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
@@ -206,7 +183,7 @@ export default function Navbar() {
       >
         <div className="mx-auto w-full max-w-screen">
           <div
-            className={`relative flex items-center justify-between gap-4 rounded-full border py-2 pl-4 pr-2 transition-colors duration-300 sm:py-3 sm:pl-6 sm:pr-3 ${
+            className={`relative flex items-center justify-between gap-4 rounded-full border py-2 pl-4 pr-[1.125rem] transition-colors duration-300 sm:py-3 sm:pl-6 sm:pr-3 ${
               transparent
                 ? "border-transparent bg-transparent shadow-none"
                 : "border-black/15 bg-white shadow-pill"
@@ -218,7 +195,7 @@ export default function Navbar() {
                 alt={business.name}
                 width={business.logo.width}
                 height={business.logo.height}
-                className="h-10 w-auto sm:h-12"
+                className="h-11 w-auto sm:h-14"
                 sizes="180px"
                 priority
               />
@@ -232,24 +209,26 @@ export default function Navbar() {
               >
                 Home
               </Link>
-              <Dropdown
-                label="Services"
-                href="/services"
-                items={serviceItems}
-                transparent={transparent}
-                active={pathname.startsWith("/services")}
-              />
               <Link
-                href="/#locations"
-                onMouseEnter={openLocations}
-                onFocus={openLocations}
+                href="/services"
+                onMouseEnter={() => openMenu("services")}
+                onFocus={() => openMenu("services")}
                 aria-haspopup="true"
-                aria-expanded={locationsOpen}
-                aria-current={pathname.startsWith("/service-areas") ? "page" : undefined}
-                className={`flex items-center gap-1.5 ${navLinkClass(
-                  pathname.startsWith("/service-areas"),
-                  transparent,
-                )}`}
+                aria-expanded={menu === "services"}
+                aria-current={pathname.startsWith("/services") ? "page" : undefined}
+                className={menuTriggerClass(pathname.startsWith("/services"), transparent)}
+              >
+                Services
+                <CaretDown size={10} weight="bold" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/locations"
+                onMouseEnter={() => openMenu("locations")}
+                onFocus={() => openMenu("locations")}
+                aria-haspopup="true"
+                aria-expanded={menu === "locations"}
+                aria-current={pathname.startsWith("/locations") || pathname.startsWith("/service-areas") ? "page" : undefined}
+                className={menuTriggerClass(pathname.startsWith("/locations") || pathname.startsWith("/service-areas"), transparent)}
               >
                 Locations
                 <CaretDown size={10} weight="bold" aria-hidden="true" />
@@ -270,9 +249,14 @@ export default function Navbar() {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-3">
-              <span className="hidden md:flex">
-                <ActionButton href={business.phoneHref} icon={Phone} size="md">
+            <div className="flex items-center gap-2 md:gap-3">
+              <span className="flex shrink-0 md:hidden">
+                <ActionButton href={business.phoneHref} icon={Phone} size="sm" className="whitespace-nowrap">
+                  Call dispatch
+                </ActionButton>
+              </span>
+              <span className="hidden shrink-0 md:flex mr-4">
+                <ActionButton href={business.phoneHref} icon={Phone} size="md" className="whitespace-nowrap">
                   {business.phoneDisplay}
                 </ActionButton>
               </span>
@@ -292,21 +276,21 @@ export default function Navbar() {
             </div>
 
             <div
-              aria-hidden={!locationsOpen}
-              inert={!locationsOpen}
-              onMouseEnter={openLocations}
-              onMouseLeave={closeLocations}
+              aria-hidden={!menu}
+              inert={!menu}
+              onMouseEnter={() => menu && openMenu(menu)}
+              onMouseLeave={closeMenu}
               className={`absolute left-1/2 top-full z-50 hidden w-[90vw] max-w-[1600px] -translate-x-1/2 pt-3 transition duration-200 lg:block ${
-                locationsOpen ? "visible opacity-100" : "invisible opacity-0"
+                menu ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
               <div className="overflow-hidden rounded-panel border border-black/10 bg-black/15 shadow-pill">
-                <div className="grid grid-cols-4 gap-px">
-                  {locationCards.map((card) => (
+                <div className="grid grid-cols-5 gap-px">
+                  {(menu === "services" ? serviceCards : locationCards).map((card) => (
                     <Link
                       key={card.label}
                       href={card.href}
-                      onClick={() => setLocationsOpen(false)}
+                      onClick={() => setMenu(null)}
                       className="group relative aspect-square overflow-hidden bg-primary"
                     >
                       <Image

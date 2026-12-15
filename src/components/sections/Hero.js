@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "@phosphor-icons/react/dist/ssr";
+import { Phone, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/ui/Container";
 import { business } from "@/lib/business";
 
@@ -50,19 +50,12 @@ export default function Hero({ title, description, points = [], video = true }) 
       <Container className="relative min-w-full min-h-full">
         <div className="grid min-w-full min-h-full items-start  gap-10 pb-60 pt-20 text-center lg:grid-cols-12 lg:gap-10 lg:text-left">
           <div className="lg:col-span-8">
-            <h1 className="text-display font-black uppercase lg:pb-8">
-              24/7 Towing & Accident Recovery in Utah, I-15 CORRIDOR
+            <h1 className="text-heading font-black uppercase lg:pb-8">
+              24/7 Towing & Accident Recovery in Bluffdale and Draper, Utah
             </h1>
+            <p className="text-2xl">Serving Salt Lake and Utah counties along I-15 since 2012.</p>
 
-            {points.length > 0 && (
-              <ul className="mt-8 grid gap-x-8 gap-y-2 text-body-sm sm:grid-cols-2">
-                {points.map((point) => (
-                  <li key={point} className="border-t border-white/30 pt-2">
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            )}
+           
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 lg:col-span-4 lg:justify-end lg:self-end lg:pb-8">
@@ -73,16 +66,17 @@ export default function Hero({ title, description, points = [], video = true }) 
               Services
             </Link>
             <Link
-              href="/#locations"
+              href="/contact"
               className="btn btn-xl btn-outline rounded-xl border-white/70 bg-transparent text-white shadow-none hover:border-white hover:bg-white hover:text-primary"
             >
-              Locations
+              Request a Tow
+              <ArrowUpRight size={24} weight="bold" aria-hidden="true" />
             </Link>
             <a
               href={business.phoneHref}
-              className="btn btn-xl btn-outline rounded-xl border-2 border-dashed border-secondary bg-transparent text-white shadow-none hover:border-solid hover:border-secondary hover:bg-secondary hover:text-black"
+              className="btn btn-xl btn-solid rounded-xl border-1 border-white/80 bg-secondary text-white shadow-lg hover:text-black scale-[1] hover:scale-[1.05] duration-300 ease-in-out"
             >
-              Give us a call
+              Call Dispatch
               <Phone size={18} weight="bold" aria-hidden="true" />
             </a>
           </div>

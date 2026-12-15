@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, FacebookLogo } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, FacebookLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/utils";
 import { business } from "@/lib/business";
 
@@ -17,7 +17,7 @@ const arrowClass =
 
 export default function SocialCards({ className }) {
   return (
-    <div className={cn("grid grid-cols-2 gap-3 sm:gap-5", className)}>
+    <div className={cn("grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3", className)}>
       <a
         href={business.social.facebook}
         target="_blank"
@@ -34,6 +34,26 @@ export default function SocialCards({ className }) {
         </span>
         <span className={chinClass}>
           <span className={chinLabelClass}>Facebook</span>
+          <ArrowUpRight size={18} weight="bold" className={arrowClass} aria-hidden="true" />
+        </span>
+      </a>
+
+      <a
+        href={business.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClass}
+      >
+        <span className="grid h-[150px] place-items-center bg-primary sm:h-[200px]">
+          <InstagramLogo
+            size={64}
+            weight="fill"
+            className="h-16 w-16 text-white sm:h-[88px] sm:w-[88px]"
+            aria-hidden="true"
+          />
+        </span>
+        <span className={chinClass}>
+          <span className={chinLabelClass}>Instagram</span>
           <ArrowUpRight size={18} weight="bold" className={arrowClass} aria-hidden="true" />
         </span>
       </a>

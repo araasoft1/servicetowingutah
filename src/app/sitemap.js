@@ -1,21 +1,34 @@
 import { business } from "@/lib/business";
 
+// Every public route: one home page, the two hub pages, four service pages,
+// three service-area pages, about and contact. The 404 is intentionally absent.
 export default function sitemap() {
-  const routes = [
-    "",
-    "/about",
-    "/contact",
-    "/services",
-    ...business.services.map((service) => `/services/${service.slug}`),
+  const lastModified = new Date();
+
+  const entries = [
+    { path: "/", changeFrequency: "weekly", priority: 1 },
+    { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/locations", changeFrequency: "monthly", priority: 0.9 },
+    ...business.services.map((service) => ({
+      path: `/services/${service.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
     ...business.cities
       .filter((city) => city.slug)
-      .map((city) => `/service-areas/${city.slug}`),
+      .map((city) => ({
+        path: `/service-areas/${city.slug}`,
+        changeFrequency: "monthly",
+        priority: 0.8,
+      })),
+    { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
+    { path: "/about", changeFrequency: "yearly", priority: 0.6 },
   ];
 
-  return routes.map((route) => ({
-    url: `${business.siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.8,
+  return entries.map((entry) => ({
+    url: `${business.siteUrl}${entry.path}`,
+    lastModified,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 }

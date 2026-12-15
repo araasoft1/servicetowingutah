@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { business } from "@/lib/business";
 
-const stackPhotos = business.gallery.slice(0, 6);
+const stackPhotos = business.stackPhotos;
 
 const cards = stackPhotos.map((photo) => (
   <Image

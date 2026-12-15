@@ -12,7 +12,7 @@ export default function Services({ heading = "Services" }) {
       <Container>
         <SectionHeader title={heading} />
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
           {business.services.map((service) => (
             <Link
               key={service.slug}
@@ -35,14 +35,10 @@ export default function Services({ heading = "Services" }) {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-3 sm:p-5">
+              <div className="flex flex-1 items-center p-3 sm:p-4">
                 <h3 className="text-body-sm font-black uppercase leading-tight sm:text-body">
-                  {service.name}
+                  {service.cardName || service.name}
                 </h3>
-                <p className="mt-2 hidden text-body-sm text-black/70 sm:block">{service.tagline}</p>
-                <p className="mt-3 hidden text-body-sm text-black/60 sm:mt-3 sm:line-clamp-2">
-                  {service.includes.join(" · ")}
-                </p>
               </div>
             </Link>
           ))}

@@ -19,7 +19,7 @@ export default function NotFound() {
           <div>
             <h1 className="text-heading font-black uppercase">That page is not here</h1>
             <p className="mt-6 max-w-md text-body">
-              If your car is, call us. We are on call 24 hours a day.
+              If your car is, call us. We are on call day and night.
             </p>
             <div className="mt-8">
               <PhoneLink />
