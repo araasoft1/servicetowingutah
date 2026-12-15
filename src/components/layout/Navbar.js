@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, List, Phone, X } from "@phosphor-icons/react";
+import { ArrowUpRight, CaretDown, List, Phone, X } from "@phosphor-icons/react";
 import { business } from "@/lib/business";
 import { ActionButton } from "@/components/ui/action-button";
 
@@ -60,7 +60,7 @@ const navLinkClass = (active, transparent) =>
   }`;
 
 const menuTriggerClass = (active, transparent) =>
-  `flex items-center ${navLinkClass(active, transparent)}`;
+  `flex items-center gap-1.5 ${navLinkClass(active, transparent)}`;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -193,6 +193,13 @@ export default function Navbar() {
 
             <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
               <Link
+                href="/"
+                aria-current={pathname === "/" ? "page" : undefined}
+                className={navLinkClass(pathname === "/", transparent)}
+              >
+                Home
+              </Link>
+              <Link
                 href="/services"
                 onMouseEnter={() => openMenu("services")}
                 onFocus={() => openMenu("services")}
@@ -202,6 +209,7 @@ export default function Navbar() {
                 className={menuTriggerClass(pathname.startsWith("/services"), transparent)}
               >
                 Services
+                <CaretDown size={12} weight="bold" aria-hidden="true" />
               </Link>
               <Link
                 href="/locations"
@@ -220,6 +228,7 @@ export default function Navbar() {
                 )}
               >
                 Locations
+                <CaretDown size={12} weight="bold" aria-hidden="true" />
               </Link>
               <Link
                 href="/about"
@@ -240,7 +249,7 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <a
                 href={business.phoneHref}
-                className="flex shrink-0 items-center gap-2 rounded-xl bg-[#e45a08] px-4 py-2 font-bold text-white transition-colors duration-200 hover:bg-[#c94e06] sm:px-5 sm:py-2.5"
+                className="flex shrink-0 items-center gap-2 rounded-xl bg-[#e45a08] px-4 py-2 font-black text-black transition-colors duration-200 hover:bg-[#c94e06] sm:px-5 sm:py-2.5"
               >
                 <Phone size={20} weight="fill" aria-hidden="true" />
                 <span className="hidden text-[1.05rem] sm:inline">{business.phoneDisplay}</span>

@@ -11,7 +11,7 @@ const hasHeroVideo = fs.existsSync(heroVideo);
 
 export default function Hero({ title, description, points = [], video = true }) {
   return (
-    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-black text-white">
+    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-start overflow-hidden bg-black text-white">
       <div aria-hidden="true" className="absolute inset-0">
         <Image
           src={business.heroImage}
@@ -40,14 +40,14 @@ export default function Hero({ title, description, points = [], video = true }) 
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
       />
 
-      <Container className="relative w-full pb-12 pt-32 sm:pb-16">
+      <Container className="relative w-full pb-10 pt-10 sm:pt-14">
         <div className="max-w-3xl text-left">
           <p className="text-body font-black uppercase tracking-[0.18em] text-[#e45a08]">
             Serving Utah since 2012
@@ -63,14 +63,14 @@ export default function Hero({ title, description, points = [], video = true }) 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 rounded-xl bg-[#e45a08] px-6 py-3 text-[1.02rem] font-bold text-black transition-colors duration-200 hover:bg-[#e1940f]"
+              className="inline-flex items-center gap-3 rounded-xl bg-[#e45a08] px-6 py-3 text-[1.02rem] font-black text-black transition-colors duration-200 hover:bg-[#c94e06] hover:text-white"
             >
               Request a Tow
               <ArrowUpRight size={22} weight="bold" aria-hidden="true" />
             </Link>
             <a
               href={business.phoneHref}
-              className="inline-flex items-center gap-3 rounded-xl border-2 border-white bg-black/80 px-6 py-3 text-[1.02rem] font-bold text-white transition-colors duration-200 hover:bg-white hover:text-black"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-white bg-black/80 px-6 py-3 text-[1.02rem] font-black text-white transition-colors duration-200 hover:bg-white hover:text-black"
             >
               <Phone size={22} weight="bold" aria-hidden="true" />
               Call Dispatch
