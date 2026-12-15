@@ -11,14 +11,14 @@ const hasHeroVideo = fs.existsSync(heroVideo);
 
 export default function Hero({ title, description, points = [], video = true }) {
   return (
-    <section className="flex min-h-screen flex-col justify-center align-center overflow-hidden  text-white">
+    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-black text-white">
       <div aria-hidden="true" className="absolute inset-0">
         <Image
           src={business.heroImage}
           alt=""
           fill
           priority
-          sizes="100vh"
+          sizes="100vw"
           className="object-cover"
         />
       </div>
@@ -40,44 +40,40 @@ export default function Hero({ title, description, points = [], video = true }) 
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-primary/25 via-primary/15 to-primary/25"
+        className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-primary/0 via-secondary/10 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
       />
 
-      <Container className="relative min-w-full min-h-full">
-        <div className="grid min-w-full min-h-full items-start  gap-10 pb-60 pt-20 text-center lg:grid-cols-12 lg:gap-10 lg:text-left">
-          <div className="lg:col-span-8">
-            <h1 className="text-heading font-black uppercase lg:pb-8">
-              24/7 Towing & Accident Recovery in Bluffdale and Draper, Utah
-            </h1>
-            <p className="text-2xl">Serving Salt Lake and Utah counties along I-15 since 2012.</p>
-
-           
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 lg:col-span-4 lg:justify-end lg:self-end lg:pb-8">
-            <Link
-              href="/services"
-              className="btn btn-xl btn-outline rounded-xl border-white/70 bg-transparent text-white shadow-none hover:border-white hover:bg-white hover:text-primary"
-            >
-              Services
-            </Link>
+      <Container className="relative w-full pb-12 pt-32 sm:pb-16">
+        <div className="max-w-3xl text-left">
+          <p className="text-body font-black uppercase tracking-[0.18em] text-[#e45a08]">
+            Serving Utah since 2012
+          </p>
+          <h1 className="mt-5 text-[clamp(2.15rem,1.3rem+3.6vw,4.25rem)] font-black leading-[0.95] tracking-tight">
+            24/7 Towing &amp;
+            <br />
+            Accident Recovery
+          </h1>
+          <p className="mt-6 max-w-xl text-[clamp(1rem,0.96rem+0.4vw,1.3rem)] text-white/90">
+            Serving Salt Lake and Utah counties along I-15.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="btn btn-xl btn-outline rounded-xl border-white/70 bg-transparent text-white shadow-none hover:border-white hover:bg-white hover:text-primary"
+              className="inline-flex items-center gap-3 rounded-xl bg-[#e45a08] px-6 py-3 text-[1.02rem] font-bold text-black transition-colors duration-200 hover:bg-[#e1940f]"
             >
               Request a Tow
-              <ArrowUpRight size={24} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={22} weight="bold" aria-hidden="true" />
             </Link>
             <a
               href={business.phoneHref}
-              className="btn btn-xl btn-solid rounded-xl border-1 border-white/80 bg-secondary text-white shadow-lg hover:text-black scale-[1] hover:scale-[1.05] duration-300 ease-in-out"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-white bg-black/80 px-6 py-3 text-[1.02rem] font-bold text-white transition-colors duration-200 hover:bg-white hover:text-black"
             >
+              <Phone size={22} weight="bold" aria-hidden="true" />
               Call Dispatch
-              <Phone size={18} weight="bold" aria-hidden="true" />
             </a>
           </div>
         </div>

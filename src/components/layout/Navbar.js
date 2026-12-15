@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, CaretDown, List, Phone, X } from "@phosphor-icons/react";
+import { ArrowUpRight, List, Phone, X } from "@phosphor-icons/react";
 import { business } from "@/lib/business";
 import { ActionButton } from "@/components/ui/action-button";
 
@@ -55,14 +55,12 @@ const locationCards = [
 ];
 
 const navLinkClass = (active, transparent) =>
-  `text-[clamp(0.9625rem,0.924rem+0.22vw,1.1rem)] font-medium uppercase tracking-wide transition-colors duration-300 ${
-    active
-      ? "underline decoration-secondary decoration-2 underline-offset-[6px]"
-      : "hover:underline"
-  } ${transparent ? "text-white" : "text-black"}`;
+  `text-[clamp(0.9625rem,0.924rem+0.22vw,1.1rem)] font-bold tracking-tight transition-colors duration-300 ${
+    active ? "text-[#e45a08]" : "text-white hover:text-[#e45a08]"
+  }`;
 
 const menuTriggerClass = (active, transparent) =>
-  `flex items-center gap-1.5 ${navLinkClass(active, transparent)}`;
+  `flex items-center ${navLinkClass(active, transparent)}`;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -178,17 +176,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`${isHome ? "fixed inset-x-0 top-0" : "sticky top-0"} z-50 px-3 pt-2 sm:px-5 sm:pt-3`}
-      >
+      <header className="sticky top-0 z-50 bg-[#1e1e1e]">
         <div className="mx-auto w-full max-w-screen">
-          <div
-            className={`relative flex items-center justify-between gap-4 rounded-full border py-2 pl-4 pr-[1.125rem] transition-colors duration-300 sm:py-3 sm:pl-6 sm:pr-3 ${
-              transparent
-                ? "border-transparent bg-transparent shadow-none"
-                : "border-black/15 bg-white shadow-pill"
-            }`}
-          >
+          <div className="relative flex h-[72px] items-center justify-between gap-4 px-4 sm:px-6">
             <Link href="/" className="flex shrink-0 items-center" aria-label={`${business.name} home`}>
               <Image
                 src={business.logo.src}
@@ -201,14 +191,7 @@ export default function Navbar() {
               />
             </Link>
 
-            <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-              <Link
-                href="/"
-                aria-current={pathname === "/" ? "page" : undefined}
-                className={navLinkClass(pathname === "/", transparent)}
-              >
-                Home
-              </Link>
+            <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
               <Link
                 href="/services"
                 onMouseEnter={() => openMenu("services")}
@@ -219,7 +202,6 @@ export default function Navbar() {
                 className={menuTriggerClass(pathname.startsWith("/services"), transparent)}
               >
                 Services
-                <CaretDown size={10} weight="bold" aria-hidden="true" />
               </Link>
               <Link
                 href="/locations"
@@ -227,39 +209,43 @@ export default function Navbar() {
                 onFocus={() => openMenu("locations")}
                 aria-haspopup="true"
                 aria-expanded={menu === "locations"}
-                aria-current={pathname.startsWith("/locations") || pathname.startsWith("/service-areas") ? "page" : undefined}
-                className={menuTriggerClass(pathname.startsWith("/locations") || pathname.startsWith("/service-areas"), transparent)}
+                aria-current={
+                  pathname.startsWith("/locations") || pathname.startsWith("/service-areas")
+                    ? "page"
+                    : undefined
+                }
+                className={menuTriggerClass(
+                  pathname.startsWith("/locations") || pathname.startsWith("/service-areas"),
+                  transparent,
+                )}
               >
                 Locations
-                <CaretDown size={10} weight="bold" aria-hidden="true" />
               </Link>
               <Link
                 href="/about"
                 aria-current={pathname === "/about" ? "page" : undefined}
                 className={navLinkClass(pathname === "/about", transparent)}
               >
-                About
+                About Us
               </Link>
               <Link
                 href="/contact"
                 aria-current={pathname === "/contact" ? "page" : undefined}
                 className={navLinkClass(pathname === "/contact", transparent)}
               >
-                Contact us
+                Contact
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2 md:gap-3">
-              <span className="flex shrink-0 md:hidden">
-                <ActionButton href={business.phoneHref} icon={Phone} size="sm" className="whitespace-nowrap">
-                  Call dispatch
-                </ActionButton>
-              </span>
-              <span className="hidden shrink-0 md:flex mr-4">
-                <ActionButton href={business.phoneHref} icon={Phone} size="md" className="whitespace-nowrap">
-                  {business.phoneDisplay}
-                </ActionButton>
-              </span>
+            <div className="flex items-center gap-3">
+              <a
+                href={business.phoneHref}
+                className="flex shrink-0 items-center gap-2 rounded-xl bg-[#e45a08] px-4 py-2 font-bold text-white transition-colors duration-200 hover:bg-[#c94e06] sm:px-5 sm:py-2.5"
+              >
+                <Phone size={20} weight="fill" aria-hidden="true" />
+                <span className="hidden text-[1.05rem] sm:inline">{business.phoneDisplay}</span>
+                <span className="sm:hidden">Call</span>
+              </a>
 
               <button
                 type="button"
@@ -267,11 +253,9 @@ export default function Navbar() {
                 aria-label="Open menu"
                 aria-expanded={open}
                 aria-controls="mobile-menu"
-                className="group inline-flex w-fit items-center rounded-xl bg-black p-1 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-px lg:hidden"
+                className="inline-flex w-fit items-center text-white transition-opacity hover:opacity-80 lg:hidden"
               >
-                <span className="grid size-10 place-items-center rounded-lg bg-secondary text-black transition-transform duration-200 group-hover:translate-x-0.5">
-                  <List size={22} weight="bold" aria-hidden="true" />
-                </span>
+                <List size={28} weight="bold" aria-hidden="true" />
               </button>
             </div>
 
