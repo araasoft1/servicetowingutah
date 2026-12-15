@@ -5,10 +5,13 @@ import Section from "@/components/ui/Section";
 import { ActionButton } from "@/components/ui/action-button";
 import { business } from "@/lib/business";
 
-// The three cities with their own page lead the list; the rest follow.
-const orderedCities = [...business.cities].sort(
-  (a, b) => Number(Boolean(b.slug)) - Number(Boolean(a.slug))
-);
+// The cities with their own page lead the list, except Spanish Fork, which is
+// shown last because it is served for specialty and long-distance work.
+const orderedCities = [...business.cities].sort((a, b) => {
+  if (a.slug === "spanish-fork") return 1;
+  if (b.slug === "spanish-fork") return -1;
+  return Number(Boolean(b.slug)) - Number(Boolean(a.slug));
+});
 
 export default function Locations({ heading = "Where we work" }) {
   return (
