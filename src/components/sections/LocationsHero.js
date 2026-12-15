@@ -19,7 +19,7 @@ export default function LocationsHero() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/45 to-primary/10"
+        className="absolute inset-0 bg-gradient-to-t from-primary/05 via-primary/5 to-primary/0"
       />
 
       <Container className="relative w-full pb-16 pt-40">

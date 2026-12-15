@@ -146,11 +146,6 @@ export const business = {
   cities: [
     { name: "Bluffdale", slug: "bluffdale", image: "/images/locations/bluffdale.webp" },
     { name: "Draper", slug: "draper", image: "/images/locations/draper.webp" },
-    {
-      name: "Spanish Fork",
-      slug: "spanish-fork",
-      image: "/images/locations/salt-lake-city.webp",
-    },
     { name: "Riverton" },
     { name: "Herriman" },
     { name: "South Jordan" },
@@ -158,6 +153,11 @@ export const business = {
     { name: "Lehi" },
     { name: "Alpine" },
     { name: "Highland" },
+    {
+      name: "Spanish Fork",
+      slug: "spanish-fork",
+      image: "/images/locations/salt-lake-city.webp",
+    },
   ],
   // Real Google reviews. Avatars are stand-in portraits from randomuser.me.
   testimonials: [

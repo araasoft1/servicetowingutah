@@ -24,8 +24,8 @@ export default function Footer() {
             sizes="160px"
           />
           <address className="text-body not-italic">
-            {business.address.street}, {business.address.city}, {business.address.region}{" "}
-            {business.address.postal}
+             {business.address.city}{" "}Draper, Utah
+            
           </address>
           <a
             href={business.phoneHref}
@@ -86,7 +86,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-10 flex w-full max-w-[1400px] flex-col gap-4 border-t border-black/25 px-5 pt-6 text-body-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>
-          © {business.copyrightYear} {business.legalName}
+          © 2012 {business.legalName}
         </p>
         <a
           href={business.credit.href}

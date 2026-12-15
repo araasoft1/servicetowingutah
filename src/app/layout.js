@@ -53,7 +53,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={roboto.variable} data-scroll-behavior="smooth">
-      <Analytics />
       <body>
         <a
           href="#main"
@@ -69,6 +68,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }}
         />
+      <Analytics />
       </body>
     </html>
   );
