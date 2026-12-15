@@ -1,10 +1,10 @@
-import { Analytics } from "@vercel/analytics/next"
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { business, businessJsonLd } from "@/lib/business";
+// import { Analytics } from "@vercel/analytics/next"
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }}
         />
-      <Analytics />
+      {/* <Analytics /> */}
       </body>
     </html>
   );
