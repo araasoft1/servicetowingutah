@@ -19,10 +19,10 @@ export default function LocationsHero() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-primary/05 via-primary/5 to-primary/0"
+        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/01 to-black/01"
       />
 
-      <Container className="relative w-full pb-16 pt-40">
+      <Container className="relative w-full pb-16 pt-10">
         <h1 className="max-w-[16ch] text-display font-black uppercase leading-[0.9]">
           Locations we serve
         </h1>

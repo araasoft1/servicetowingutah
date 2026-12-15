@@ -56,10 +56,12 @@ export const business = {
     ],
   },
   story: {
-    title: "Four cancellations. One afternoon. A different standard of towing.",
+    title: "Four cancellations. One afternoon. A better way to tow.",
     body: [
-      "After four towing companies canceled in one afternoon, our founder still had a pickup with a snowplow and no way to move it. That experience shaped a question we still ask today. What would we want someone to do if our own family made that call?",
-      "With a background in business and customer service and a family history in transportation, our founder started Service Towing Utah in 2012. Our standard is simple. Every caller deserves our full attention, a clear plan and someone who follows through.",
+      "Service Towing Utah was founded in 2012 after our founder experienced firsthand the frustration of trying to get reliable towing assistance. Four towing companies canceled in a single afternoon, leaving him with a pickup equipped with a snowplow and no way to move it.That experience inspired a simple question: What kind of service would we want for our own family?",
+      "With a background in business and customer service, along with a family history in transportation, he built Service Towing Utah around reliability, professionalism, safety, and genuine customer care.",
+      "Today, we provide professional towing and accident recovery services throughout Salt Lake County and Utah County, with the same commitment to making every customer's experience as easy and stress-free as possible.",
+      "Because towing is about more than moving vehicles. It's about taking care of people."
     ],
   },
   whyUs: {
