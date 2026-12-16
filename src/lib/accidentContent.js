@@ -8,8 +8,8 @@ export const accidentContent = {
   metaTitle: "Accident Recovery & Towing in Salt Lake & Utah Counties",
   metaDescription:
     "Professional accident recovery with direct insurance billing across Salt Lake County and Utah County. Call (801) 900-3869 day or night.",
-  heroPhoto: "/images/photos/sedan-street-flatbed.webp",
-  heroAlt: "Collision-damaged car loaded on a flatbed tow truck",
+  heroPhoto: "/images/photos/damaged-sedan-flatbed.webp",
+  heroAlt: "White sedan with front-end damage secured on a flatbed tow truck",
   bodyPhoto: "/images/photos/pickup-roadside.webp",
   bodyAlt: "Vehicle secured on a flatbed at the roadside after a collision",
   intro: [

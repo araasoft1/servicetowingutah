@@ -73,8 +73,8 @@ export const business = {
       slug: "accident-recovery",
       name: "Accident recovery & towing",
       cardName: "Accident recovery",
-      image: "/images/photos/sedan-street-flatbed.webp",
-      imageAlt: "White sedan loaded on a Service Towing Utah flatbed in a residential street",
+      image: "/images/photos/damaged-sedan-flatbed.webp",
+      imageAlt: "White sedan with front-end damage secured on a Service Towing Utah flatbed",
       tagline: "Collision towing, winch-outs and site clearance, day or night.",
       includes: [
         "Accident and collision towing",
@@ -104,7 +104,7 @@ export const business = {
       name: "EV towing",
       cardName: "EV towing",
       image: "/images/photos/suv-flatbed-station.webp",
-      imageAlt: "Electric SUV loaded onto a tilt flatbed at a fuel station",
+      imageAlt: "White electric crossover loaded onto a tilt flatbed",
       tagline: "Flatbed-only transport for electric and hybrid vehicles.",
       includes: [
         "Electric and hybrid vehicle transport",
@@ -133,8 +133,8 @@ export const business = {
       slug: "commercial",
       name: "Commercial & fleet towing",
       cardName: "Commercial & fleet",
-      image: "/images/photos/box-truck-flatbed.webp",
-      imageAlt: "White box truck secured on a Service Towing Utah flatbed",
+      image: "/images/photos/container-delivery-flatbed.webp",
+      imageAlt: "White container delivery truck secured on a Service Towing Utah flatbed",
       tagline: "Fleet moves and long-distance transport for businesses.",
       includes: [
         "Commercial vans, pickups and box trucks",
@@ -281,6 +281,31 @@ export const business = {
       src: "/images/photos/night-recovery.webp",
       alt: "Flatbed recovery at night with the truck lights on",
       caption: "Night recovery",
+    },
+    {
+      src: "/images/photos/damaged-sedan-flatbed.webp",
+      alt: "White sedan with front-end damage strapped to a flatbed",
+      caption: "Collision recovery",
+    },
+    {
+      src: "/images/photos/container-delivery-flatbed.webp",
+      alt: "Container delivery truck loaded on a flatbed in an industrial lot",
+      caption: "Container delivery",
+    },
+    {
+      src: "/images/photos/vintage-pickup-flatbed.webp",
+      alt: "Rusted vintage pickup loaded on a flatbed with mountains behind",
+      caption: "Vintage pickup",
+    },
+    {
+      src: "/images/photos/flatbed-boat-lot.webp",
+      alt: "Flatbed carrying a vintage pickup beside a boat on a trailer",
+      caption: "Pickup and boat",
+    },
+    {
+      src: "/images/photos/playhouse-transport.webp",
+      alt: "Small playhouse loaded on a flatbed on a suburban street",
+      caption: "Playhouse move",
     },
     {
       src: "/images/photos/pickup-flatbed.webp",

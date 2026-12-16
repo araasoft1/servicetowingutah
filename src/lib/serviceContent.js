@@ -105,8 +105,8 @@ export const serviceContent = {
     metaTitle: "Commercial Fleet & Long-Distance Towing in Utah",
     metaDescription:
       "Scheduled fleet moves and long-distance vehicle transport for businesses in northern Utah. Call (801) 900-3869 with the vehicle type and both addresses.",
-    heroPhoto: "/images/photos/box-truck-flatbed.webp",
-    heroAlt: "White box truck secured on a flatbed tow truck",
+    heroPhoto: "/images/photos/container-delivery-flatbed.webp",
+    heroAlt: "White container delivery truck secured on a flatbed tow truck",
     bodyPhoto: "/images/photos/fleet-yard-flatbeds.webp",
     bodyAlt: "Several vehicles loaded on flatbeds in a commercial lot",
     intro: [

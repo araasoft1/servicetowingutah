@@ -22,7 +22,7 @@ const drawerLinks = [
 const serviceCards = [
   { href: "/services/accident-recovery", 
     label: "Accident Recovery", 
-    image: "/images/photos/winter-loading.webp" },
+    image: "/images/photos/damaged-sedan-flatbed.webp" },
   {
     href: "/services/luxury-vintage",
     label: "Luxury & Vintage",
@@ -41,7 +41,7 @@ const serviceCards = [
   {
     href: "/services/commercial",
     label: "Commercial & fleet",
-    image: "/images/photos/fleet-yard-flatbeds.webp",
+    image: "/images/photos/container-delivery-flatbed.webp",
   },
 ];
 

@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Standing rule: never delete client-supplied files
+
+- Never delete, move or overwrite a file the client supplied for a task (photos, logos, PDFs, documents, screenshots) — not even after converting or replacing it. Leave the original where it is.
+- Convert or copy instead of replacing; if a converted file exists, keep the source too.
+- Never run a destructive command in the same step as a conversion, build or verification. Verify outputs first; if cleanup would help, ask.
+- This protects client assets only. Temporary files the agent creates, and unused project code, may be cleaned up normally.
