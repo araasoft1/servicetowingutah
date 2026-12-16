@@ -7,7 +7,7 @@ import Services from "@/components/sections/Services";
 import { business, getCity, pageMeta } from "@/lib/business";
 import { getCityContent } from "@/lib/cityContent";
 
-export const instant = false;
+// export const instant = false;
 
 const descriptions = {
   bluffdale:

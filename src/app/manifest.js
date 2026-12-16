@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 export default function manifest() {
   return {
     name: "Service Towing Utah — Towing & Accident Recovery",

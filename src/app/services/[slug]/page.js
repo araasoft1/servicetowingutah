@@ -6,7 +6,7 @@ import Locations from "@/components/sections/Locations";
 import { business, getService, pageMeta } from "@/lib/business";
 import { getServiceContent } from "@/lib/serviceContent";
 
-export const instant = false;
+// export const instant = false;
 
 export function generateStaticParams() {
   return business.services.map((service) => ({ slug: service.slug }));

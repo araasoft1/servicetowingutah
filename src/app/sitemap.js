@@ -1,5 +1,5 @@
 import { business } from "@/lib/business";
-
+export const dynamic = "force-static";
 // Every public route: one home page, the two hub pages, four service pages,
 // three service-area pages, about and contact. The 404 is intentionally absent.
 export default function sitemap() {

@@ -1,15 +1,21 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  allowedDevOrigins: [
-    "ictjm-138-252-74-128.free.pinggy.net",
-    "*.free.pinggy.net",
-  ],
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Generate static HTML, CSS and JavaScript in the /out directory
+  output: "export",
+
+  // Disable server-side image optimization
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "randomuser.me" }],
+    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "randomuser.me",
+      },
+    ],
   },
+
+  // Preserve your existing Turbopack CSS configuration
   turbopack: {
     rules: {
       "*.css": {
@@ -17,12 +23,6 @@ const nextConfig = {
         as: "*.css",
       },
     },
-  },
-  async redirects() {
-    return [
-      { source: "/services/flatbed-ev-luxury", destination: "/services/luxury-vintage", permanent: true },
-      { source: "/services/commercial-fleet", destination: "/services/commercial", permanent: true },
-    ];
   },
 };
 
