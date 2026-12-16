@@ -294,6 +294,10 @@ const FlexCarousel = ({
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [focusOpen, setFocusOpen] = useState(false);
+  // WebGL can be unavailable (Apple Lockdown Mode, GPU blacklists, privacy
+  // settings). Creating the ogl Renderer throws in that case, so fall back
+  // to a plain image strip instead of crashing the page.
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const base = BEND_PRESETS[preset] || BEND_PRESETS.liquid;
   const pick = (value, key) => (value === undefined || value === null ? base[key] : value);
@@ -338,16 +342,26 @@ const FlexCarousel = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false
-    });
+    let renderer;
+    try {
+      renderer = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false
+      });
+    } catch {
+      renderer = null;
+    }
+    if (!renderer || !renderer.gl) {
+      setWebglUnavailable(true);
+      return undefined;
+    }
     const gl = renderer.gl;
     if (!renderer.isWebgl2) {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
+      setWebglUnavailable(true);
       return undefined;
     }
     gl.clearColor(0, 0, 0, 0);
@@ -1283,6 +1297,13 @@ const FlexCarousel = ({
       aria-label="Image carousel"
       tabIndex={0}
     >
+      {webglUnavailable && (
+        <div className="flex-carousel__fallback">
+          {list.map((item, index) => (
+            <img key={item.src || index} src={item.src} alt={item.alt || ''} loading="lazy" draggable={false} />
+          ))}
+        </div>
+      )}
       {captions && current && revealed && (
         <div className="flex-carousel__caption" aria-hidden="true">
           <span key={active} className="flex-carousel__title">
