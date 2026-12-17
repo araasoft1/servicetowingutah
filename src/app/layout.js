@@ -2,6 +2,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CallButton from "@/components/layout/CallButton";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { business, businessJsonLd } from "@/lib/business";
 import { Analytics } from "@vercel/analytics/next"
@@ -64,6 +65,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <CallButton />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }}
