@@ -7,7 +7,7 @@ const cardClass =
   "group flex flex-col overflow-hidden rounded-panel border border-black/10 bg-paper transition duration-300 hover:-translate-y-1 hover:border-black/20 hover:shadow-pill";
 
 const chinClass =
-  "flex items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4";
+  "flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3";
 
 const chinLabelClass =
   "text-[0.8rem] font-black uppercase leading-tight sm:text-body-sm";
@@ -24,11 +24,11 @@ export default function SocialCards({ className }) {
         rel="noopener noreferrer"
         className={cardClass}
       >
-        <span className="grid h-[150px] place-items-center bg-primary sm:h-[200px]">
+        <span className="grid h-[110px] place-items-center bg-primary sm:h-[150px]">
           <FacebookLogo
             size={64}
             weight="fill"
-            className="h-16 w-16 text-white sm:h-[88px] sm:w-[88px]"
+            className="h-12 w-12 text-white sm:h-16 sm:w-16"
             aria-hidden="true"
           />
         </span>
@@ -44,11 +44,11 @@ export default function SocialCards({ className }) {
         rel="noopener noreferrer"
         className={cardClass}
       >
-        <span className="grid h-[150px] place-items-center bg-primary sm:h-[200px]">
+        <span className="grid h-[110px] place-items-center bg-primary sm:h-[150px]">
           <InstagramLogo
             size={64}
             weight="fill"
-            className="h-16 w-16 text-white sm:h-[88px] sm:w-[88px]"
+            className="h-12 w-12 text-white sm:h-16 sm:w-16"
             aria-hidden="true"
           />
         </span>
@@ -64,14 +64,14 @@ export default function SocialCards({ className }) {
         rel="noopener noreferrer"
         className={cardClass}
       >
-        <span className="grid h-[150px] place-items-center bg-paper sm:h-[200px]">
+        <span className="grid h-[110px] place-items-center bg-paper sm:h-[150px]">
           <Image
             src={business.google.qr}
             alt="QR code that opens the Service Towing Utah Google Business profile"
             width={3000}
             height={3000}
-            sizes="(max-width: 640px) 110px, 176px"
-            className="size-24 rounded-lg bg-paper object-contain p-1 sm:size-40 sm:p-2"
+            sizes="(max-width: 640px) 80px, 112px"
+            className="size-20 rounded-lg bg-paper object-contain p-1 sm:size-28 sm:p-1.5"
           />
         </span>
         <span className={chinClass}>

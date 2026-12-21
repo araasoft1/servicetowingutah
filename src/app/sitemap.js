@@ -23,6 +23,8 @@ export default function sitemap() {
       })),
     { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
     { path: "/about", changeFrequency: "yearly", priority: 0.6 },
+    { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.2 },
+    { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.2 },
   ];
 
   return entries.map((entry) => ({

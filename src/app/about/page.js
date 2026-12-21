@@ -6,6 +6,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import Gallery from "@/components/sections/Gallery";
 import Services from "@/components/sections/Services";
 import Locations from "@/components/sections/Locations";
+import AboutLegal from "@/components/sections/AboutLegal";
 import { pageMeta, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd } from "@/lib/business";
 import JsonLd from "@/components/ui/JsonLd";
 
@@ -39,6 +40,7 @@ export default function AboutPage() {
       <Gallery />
       <Services />
       <Locations />
+      <AboutLegal />
     </>
   );
 }

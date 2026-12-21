@@ -3,6 +3,8 @@ import HomeAbout from "@/components/sections/HomeAbout";
 import Testimonials from "@/components/sections/Testimonials";
 import Gallery from "@/components/sections/Gallery";
 import Services from "@/components/sections/Services";
+import TransportationProcess from "@/components/sections/TransportationProcess";
+import LogisticsPartner from "@/components/sections/LogisticsPartner";
 import Locations from "@/components/sections/Locations";
 import MapSnapshot from "@/components/sections/MapSnapshot";
 import FAQ from "@/components/sections/FAQ";
@@ -37,6 +39,8 @@ export default function Home() {
       <Testimonials />
       <Gallery />
       <Services />
+      <TransportationProcess />
+      <LogisticsPartner />
       <Locations />
       <MapSnapshot />
       <FAQ />
