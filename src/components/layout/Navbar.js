@@ -31,7 +31,7 @@ const serviceCards = [
   {
     href: "/services/ev",
     label: "EV towing",
-    image: "/images/photos/suv-flatbed-station.webp",
+    image: "/images/photos/tesla-flatbed.webp",
   },
   {
     href: "/services/roadside-assistance",

@@ -14,7 +14,7 @@ export const accidentContent = {
   bodyAlt: "Vehicle secured on a flatbed at the roadside after a collision",
   intro: [
     "A car accident can change your day in seconds. Between worrying about your family, dealing with insurance and deciding where your vehicle needs to go, arranging a tow should be the easiest part.",
-    "Since 2012, Service Towing Utah has provided professional accident recovery, flatbed towing and specialized vehicle transportation throughout Salt Lake County and Utah County.",
+    "From 2012-2027, Service Towing Utah has provided professional accident recovery, flatbed towing and specialized vehicle transportation throughout Salt Lake County and Utah County.",
     "Our commitment is to protect your vehicle, simplify the recovery process and help you get back to what matters most.",
     "If you have full coverage insurance that includes collision coverage, or another driver was responsible for your accident, we can help make the recovery process easier. We can pick up your car, truck or SUV, bring it to our storage facility and work directly with your insurance company.",
   ],
@@ -51,7 +51,7 @@ export const accidentContent = {
     },
     {
       title: "Why choose Service Towing Utah?",
-      text: "Locally owned and operated since 2012. Professional, experienced towing operators. Specialized flatbed and recovery equipment. Experience with luxury, exotic and electric vehicles. Vehicle storage and insurance billing assistance. Clear communication throughout the recovery process. Photographic documentation before transport and on delivery. Personalised, professional customer care. Exceptional service is about more than equipment; it is about being there when people need help most.",
+      text: "Locally owned and operated 2012-2027. Professional, experienced towing operators. Specialized flatbed and recovery equipment. Experience with luxury, exotic and electric vehicles. Vehicle storage and insurance billing assistance. Clear communication throughout the recovery process. Photographic documentation before transport and on delivery. Personalised, professional customer care. Exceptional service is about more than equipment; it is about being there when people need help most.",
     },
     {
       title: "Accident recovery service areas",

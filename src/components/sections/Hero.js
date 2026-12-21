@@ -50,7 +50,7 @@ export default function Hero({ title, description, points = [], video = true }) 
       <Container className="relative w-full pb-10 pt-10 sm:pt-14">
         <div className="max-w-3xl text-left">
           <p className="text-body font-black uppercase tracking-[0.18em] text-[#e45a08]">
-            Serving Utah since 2012
+            Serving Utah 2012-2027
           </p>
           <h1 className="mt-5 text-[clamp(2.15rem,1.3rem+3.6vw,4.25rem)] font-black leading-[0.95] tracking-tight">
             24/7 Towing &amp;

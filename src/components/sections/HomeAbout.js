@@ -48,7 +48,7 @@ export default function HomeAbout() {
             ))}
             <ul className="mt-6 space-y-3">
               {[
-                "Locally operated since 2012.",
+                "Locally operated 2012-2027.",
                 "Professional flatbed towing and specialized accident recovery.",
                 "Luxury and EV vehicle transportation.",
                 "Insurance coordination for qualifying accident-related towing.",

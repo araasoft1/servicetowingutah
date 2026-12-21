@@ -46,8 +46,8 @@ export const cityContent = {
       "Draper is our busiest neighbouring market, and most of that work is a specific kind of vehicle: electric, all-wheel drive, lowered, or simply too valuable to drag onto a wheel-lift.",
       "Every one of those goes on a flatbed. We strap at the wheels and photograph the vehicle before it moves, so the condition of a car is documented the same way whether it is headed to a dealership on State Street or a body shop across the valley.",
     ],
-    photo: "/images/photos/suv-flatbed-station.webp",
-    photoAlt: "White SUV loaded on a flatbed at a fuel station",
+    photo: "/images/photos/tesla-flatbed.webp",
+    photoAlt: "Red Tesla loaded on a flatbed tow truck with green straps",
     servicesHeading: "What we handle in Draper",
     services: [
       "Luxury and EV flatbed towing",

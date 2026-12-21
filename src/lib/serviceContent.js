@@ -58,8 +58,8 @@ export const serviceContent = {
     metaTitle: "EV Towing in Bluffdale & Draper, UT",
     metaDescription:
       "Flatbed-only transport for electric and hybrid vehicles, including cars that will not enter tow mode or have lost all power. Call (801) 900-3869 with the model.",
-    heroPhoto: "/images/photos/suv-flatbed-station.webp",
-    heroAlt: "Electric SUV loaded onto a tilt flatbed at a fuel station",
+    heroPhoto: "/images/photos/hummer-ev-flatbed.webp",
+    heroAlt: "Dark GMC Hummer EV pickup secured on a flatbed tow truck at an EVgo charging station",
     bodyPhoto: "/images/photos/flatbed-lake-mountains.webp",
     bodyAlt: "Flatbed tow truck on the road with mountains behind it",
     intro: [
