@@ -49,10 +49,12 @@ export const business = {
     count: 78,
   },
   intro: {
-    lead: "Service Towing Utah provides emergency towing, accident recovery, flatbed towing, and roadside assistance in Bluffdale, Draper, and surrounding Utah communities.",
+    lead: "Since 2012, Service Towing Utah has provided professional towing and accident recovery solutions throughout Utah.",
     body: [
-      "We specialize in luxury vehicles, SUVs, AWD and electric vehicles, commercial fleet towing, and long-distance vehicle transportation.",
-      "Our experienced team prioritizes professional equipment, careful vehicle handling, and dependable communication. Direct insurance billing is available for qualifying accident tows.",
+      "We understand that an unexpected vehicle problem can disrupt your entire day. Our goal is to make the towing process as straightforward and stress-free as possible.",
+      "From the first phone call to the final vehicle delivery, our team prioritizes careful vehicle handling, dependable communication and exceptional customer service.",
+      "We specialize in accident recovery, luxury vehicles, Tesla and electric vehicle towing, commercial fleet transportation, canyon recovery and long-distance towing.",
+      "Need professional towing assistance? Call Service Towing Utah at (801) 900-3869",
     ],
   },
   story: {
@@ -161,47 +163,40 @@ export const business = {
       image: "/images/locations/salt-lake-city.webp",
     },
   ],
-  // Real Google reviews. Avatars are stand-in portraits from randomuser.me.
+  // Real Google reviews.
   testimonials: [
     {
       name: "Su-Ellen Shepherd",
-      avatar: "https://randomuser.me/api/portraits/women/44.jpg",
       quote:
         "They were so helpful when my car died. Everything went very smoothly and handled quickly and easily. Thank you for such a smooth transaction.",
     },
     {
       name: "Mem Jenkins",
-      avatar: "https://randomuser.me/api/portraits/men/75.jpg",
       quote:
         "Service towing was amazing! First they answered the phone then they were very prompt in texting me the info they needed. I have a extra tall and long cargo van and they took great care of it and kept me updated the whole time! I highly recommend them if you need a tow!",
     },
     {
       name: "Chelsey Gooch",
-      avatar: "https://randomuser.me/api/portraits/women/68.jpg",
       quote:
         "They saved the day! I called for a tow truck and they came quickly, no hassle. They were pleasant to communicate with and made sure my car went where it needed to go. Thanks so much!!",
     },
     {
       name: "Seth Hunt",
-      avatar: "https://randomuser.me/api/portraits/men/32.jpg",
       quote:
         "Very upfront about everything, great communication and were very quick. Fair pricing as well. Id recommend them to anyone in the area that needs a tow!",
     },
     {
       name: "Bob Farrer",
-      avatar: "https://randomuser.me/api/portraits/men/11.jpg",
       quote:
         "Love your service!! My insurance company referred you to me! You were on top of taking care of our daughter's flat tire on freeway! First one! She was so relieved after talking with you! Thanks for being awesome!!",
     },
     {
       name: "Caden Beardall",
-      avatar: "https://randomuser.me/api/portraits/men/54.jpg",
       quote:
         "Actively helped us to troubleshoot a difficult situation. Helpful, kind, great pricing. Mediated with the shop for process. Excellent tow service.",
     },
     {
       name: "Natalia Vergara",
-      avatar: "https://randomuser.me/api/portraits/women/26.jpg",
       quote:
         "We called them late at night and they were very quick to respond and picked up our car right away. They also sent pictures of the car when they arrived and after they dropped it off to the requested location. Wonderful customer service. Would definitely recommend!!",
     },
@@ -345,7 +340,7 @@ business.stackPhotos = [
 }));
 
 export function pageMeta({ title, description, path }) {
-  const fullTitle = `${title} | ${business.name}`;
+  const fullTitle = title.endsWith(business.name) ? title : `${title} | ${business.name}`;
 
   return {
     title,
@@ -368,23 +363,125 @@ export function pageMeta({ title, description, path }) {
   };
 }
 
+export const businessAddressJsonLd = () => ({
+  "@type": "PostalAddress",
+  streetAddress: business.address.street,
+  addressLocality: business.address.city,
+  addressRegion: business.address.region,
+  postalCode: business.address.postal,
+  addressCountry: business.address.country,
+});
+
+export const providerJsonLd = () => ({
+  "@type": "AutoWrecker",
+  "@id": `${business.siteUrl}/#business`,
+  name: business.name,
+  telephone: "+1-801-900-3869",
+  url: business.siteUrl,
+});
+
+export function jsonLdGraph(...nodes) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes.flat().map(({ "@context": _context, ...node }) => node),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${business.siteUrl}/#website`,
+    url: business.siteUrl,
+    name: business.name,
+    description: business.intro.lead,
+    inLanguage: "en-US",
+    publisher: { "@id": `${business.siteUrl}/#business` },
+  };
+}
+
+export function webPageJsonLd({ type = "WebPage", title, description, path }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${business.siteUrl}${path}#webpage`,
+    url: `${business.siteUrl}${path}`,
+    name: title,
+    description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${business.siteUrl}/#website` },
+    about: { "@id": `${business.siteUrl}/#business` },
+  };
+}
+
+export function breadcrumbJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${business.siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function faqJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: (items || []).map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export function itemListJsonLd({ name, items }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${business.siteUrl}${item.path}`,
+      name: item.name,
+    })),
+  };
+}
+
 export function businessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "AutoWrecker",
+    "@id": `${business.siteUrl}/#business`,
     name: business.name,
     legalName: business.legalName,
+    description: [business.intro.lead, ...business.intro.body].join(" "),
     url: business.siteUrl,
-    telephone: business.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: business.address.street,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postal,
-      addressCountry: business.address.country,
+    telephone: "+1-801-900-3869",
+    foundingDate: "2012",
+    logo: {
+      "@type": "ImageObject",
+      url: `${business.siteUrl}${business.logo.src}`,
+      width: business.logo.width,
+      height: business.logo.height,
     },
-    areaServed: business.cities.map((city) => city.name),
+    image: {
+      "@type": "ImageObject",
+      url: `${business.siteUrl}${business.ogImage.url}`,
+      width: business.ogImage.width,
+      height: business.ogImage.height,
+      caption: business.ogImage.alt,
+    },
+    address: businessAddressJsonLd(),
+    areaServed: business.cities.map((city) => ({
+      "@type": "City",
+      name: `${city.name}, ${business.address.region}`,
+    })),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -404,21 +501,42 @@ export function businessJsonLd() {
       ratingValue: String(business.rating.value),
       reviewCount: String(business.rating.count),
     },
+    sameAs: [business.social.facebook, business.social.instagram, business.google.profile],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Towing and roadside services",
+      itemListElement: business.services.map((service, index) => ({
+        "@type": "Offer",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          "@id": `${business.siteUrl}/services/${service.slug}#service`,
+          name: service.name,
+          description: service.tagline,
+          serviceType: service.name,
+          url: `${business.siteUrl}/services/${service.slug}`,
+          provider: { "@id": `${business.siteUrl}/#business` },
+        },
+      })),
+    },
   };
 }
 
-export function serviceJsonLd(service) {
+export function serviceJsonLd(service, content) {
+  const url = `${business.siteUrl}/services/${service.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
+    name: content?.title || service.name,
     serviceType: service.name,
-    provider: {
-      "@type": "AutoWrecker",
-      name: business.name,
-      telephone: business.phoneDisplay,
-    },
-    areaServed: business.cities.map((city) => city.name),
-    url: `${business.siteUrl}/services/${service.slug}`,
+    description: content?.metaDescription || service.tagline,
+    url,
+    provider: providerJsonLd(),
+    areaServed: business.cities.map((city) => ({
+      "@type": "City",
+      name: `${city.name}, ${business.address.region}`,
+    })),
   };
 }
 

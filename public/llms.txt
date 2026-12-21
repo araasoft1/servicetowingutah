@@ -1,52 +1,113 @@
 # Service Towing Utah
 
-> Towing, accident recovery, luxury and vintage transport, EV towing, roadside assistance and commercial fleet towing across the I-15 corridor between Draper and Spanish Fork, Utah.
+> Family-owned flatbed towing, accident recovery, luxury and vintage transport, EV towing, roadside assistance and commercial fleet towing along the I-15 corridor between Draper and Spanish Fork, Utah — on call day and night, every day, since 2012.
 
 ## Business facts
 
 - Name: Service Towing Utah (legal entity: Service Towing Utah LLC)
-- Phone: (801) 900-3869 — calls and texts, answered by a dispatcher day and night
+- Founded: 2012, in Bluffdale, Utah
+- Phone and text: (801) 900-3869 — calls and texts are answered by a dispatcher day and night
 - Business address: 644 W 14600 S, Bluffdale, UT 84065
-- Hours: day and night, every day, including holidays
-- Operating since: 2012
+- Hours: day and night, every day of the year, including holidays
 - Google rating: 4.6 from 78 reviews (December 2026)
-- Equipment: flatbed and wheel-lift trucks; every vehicle is strapped at the wheels and photographed before it moves
-- Direct insurance billing is available for qualifying accident tows
+- Service model: flatbed-first towing and transport; wheel-lift trucks also available
+- Equipment: flatbeds and wheel-lift trucks. Vehicles are strapped at the wheels (not hooked by a control arm or bumper), photographed before they move, and checked before the truck pulls away.
+- Direct insurance billing: available for qualifying accident tows, subject to policy coverage, claim acceptance and applicable billing arrangements
+- Service area: the I-15 corridor between Draper and Spanish Fork, with work across Salt Lake County and Utah County
+- Website: https://servicetowingutah.com
+- Origin story: the founder started the company after four towing companies cancelled on him in one afternoon, leaving him with a snowplow-equipped pickup and no way to move it. He built Service Towing Utah around reliability, professionalism, safety and customer care.
 
 ## Pages
 
-- [Home](https://servicetowingutah.com/): what we do, reviews from local drivers, job photos, the services we run, and the cities we cover.
-- [Services](https://servicetowingutah.com/services): every service in one place, plus how a call is handled from pickup to delivery.
-- [Locations](https://servicetowingutah.com/locations): the three cities with dedicated pages and the wider I-15 area we work.
+- [Home](https://servicetowingutah.com/): what we do, reviews from local drivers, job photos, services and cities covered.
+- [Services](https://servicetowingutah.com/services): every service in one place, how we choose equipment, how we protect vehicles in transit, and answers to common questions.
+- [Locations](https://servicetowingutah.com/locations): the three cities with dedicated pages, the wider I-15 corridor we cover, what a call looks like, winter on the corridor and destinations beyond the three cities.
 - [About](https://servicetowingutah.com/about): why the company started, what changed after one afternoon of cancelled tows, and how calls are handled today.
 - [Contact](https://servicetowingutah.com/contact): phone, text, message form, map and social profiles.
+- [Page not found](https://servicetowingutah.com/404): fallback page with a call button.
 
 ## Services
 
-- [Accident recovery and towing](https://servicetowingutah.com/services/accident-recovery): collision recovery, winch-outs, and help deciding where the vehicle goes next.
-- [Luxury and vintage towing](https://servicetowingutah.com/services/luxury-vintage): flatbed-only transport for luxury, exotic, classic and restored cars, plus dealership and auction moves.
-- [EV and hybrid towing](https://servicetowingutah.com/services/ev): electric and hybrid vehicles, cars that will not enter tow mode, dead-battery pickups and wheel damage.
-- [Roadside assistance](https://servicetowingutah.com/services/roadside-assistance): vehicles that will not start, damaged wheels, lockouts and winch-outs along the corridor.
-- [Commercial and fleet towing](https://servicetowingutah.com/services/commercial): scheduled fleet moves, box trucks, and long-distance transport with quotes based on both addresses and vehicle condition.
+- [Accident recovery and towing](https://servicetowingutah.com/services/accident-recovery): collision recovery, winch-outs, vehicle storage, condition photographs and documentation, insurance adjuster communication, direct billing for eligible claims, and delivery to a collision shop, dealership or another destination you choose. Covers cars, trucks and SUVs, vehicles that cannot roll, steer or be driven, ditch/snowbank/accessible off-road recovery, and specialized flatbed transport for luxury, exotic, Tesla, EV and AWD vehicles. Family members can request recovery for a loved one; dispatch can help arrange an Uber/Lyft or another ride home after an accident.
+- [Luxury and vintage towing](https://servicetowingutah.com/services/luxury-vintage): flatbed-only transport for luxury, exotic, classic, vintage, collector and restored cars, including low-clearance and wide-body models and European marques. Covers non-running vehicles, dealership, auction and private-sale transport, and multiple cars in one appointment by arrangement. Soft straps and extra care with approach angles are used; cars are strapped at the wheels and photographed before moving. Tell dispatch the year, make, model, ride height, splitters, wheel size, flat tyre, key availability, whether the car rolls/steers, and any parts that must not be used as a tie-down point.
+- [EV and hybrid towing](https://servicetowingutah.com/services/ev): flatbed-only transport for electric and plug-in hybrid vehicles, all four wheels off the road. Covers cars that have lost power or will not enter tow mode, dead-battery pickups, wheel/tyre/suspension damage after debris or potholes, and pickups from home, work or a charging station. Delivery to a dealership, body shop or charging-capable address. Charging is not a repair — if an EV will not charge for an unknown reason, the destination should be a dealer or EV specialist. EVs are never towed with wheels on the ground.
+- [Roadside assistance](https://servicetowingutah.com/services/roadside-assistance): cars that will not start (battery and ignition faults), wheel and tyre damage, lockouts and key problems at home, work or a car park, winch-outs from a shoulder, verge or shallow ditch, and vehicles that need moving off a road before repair. If a flatbed is the right tool we send one; if the car can be released, freed or started and driven, dispatch will say so. If a car is in a live lane, stay behind a barrier and call; dispatch will advise and tell you if police or highway patrol are needed first.
+- [Commercial and fleet towing](https://servicetowingutah.com/services/commercial): scheduled moves of work trucks, pickups, vans, sprinters, box trucks and specialty vehicles between sites, dealerships, upfitters, service shops and long-distance destinations in Utah and neighbouring states. Multiple vehicles can be coordinated as one appointment; documentation and invoicing suitable for accounting are provided. Long-distance quotes need the year, make, model, both addresses, whether the vehicle rolls/steers/brakes, and any damage or access limits. Fleet work is scheduled around your operating window.
+
+### Other service distinctions
+
+- Flatbed is the default for any vehicle that should not have its wheels on the road while moving: EVs, performance and luxury cars, AWD/4WD vehicles and anything with damaged running gear. We flatbed AWD/4WD vehicles unless the manufacturer explicitly allows two-wheel towing.
+- Roadside calls may be handled with a jump start, tyre change, lockout release or winch-out; the same trucks carry equipment for those jobs.
+- Long-distance work outside the corridor (auction purchases in another county, project trucks, cars moving between family members) is quoted based on distance and planned in advance where possible; the quote is not changed once the truck is on site.
+- Motorcycles, vintage pickups, playhouse/specialty loads and other unusual items also appear in the job gallery.
 
 ## Service areas
 
-- [Bluffdale, UT](https://servicetowingutah.com/service-areas/bluffdale): full service across accident recovery, luxury and vintage flatbed transport, EV towing, roadside assistance and fleet work.
-- [Draper, UT](https://servicetowingutah.com/service-areas/draper): luxury and EV flatbed, dealership deliveries and accident recovery along Point of the Mountain.
-- [Spanish Fork, UT](https://servicetowingutah.com/service-areas/spanish-fork): specialty transport only — high-end, classic and collector vehicles, and long-distance moves.
+### Dedicated city pages
 
-Also served, without a dedicated page: Riverton, Herriman, South Jordan, Sandy, Lehi, Alpine and Highland.
+- [Bluffdale, UT](https://servicetowingutah.com/service-areas/bluffdale): full service across accident recovery, luxury and vintage flatbed transport, EV towing, roadside assistance and fleet work. Bluffdale is where a large share of our work happens; the I-15 stretch between Point of the Mountain and Lehi is a frequent run. Also covers residential calls, driveway pickups and debris damage.
+- [Draper, UT](https://servicetowingutah.com/service-areas/draper): luxury, EV and accident towing, dealership transport and vehicle deliveries, roadside assistance when the vehicle can be released safely. Draper work is often electric, AWD, lowered or high-value cars; all go on a flatbed. Remote-authorized pickups (for example while the owner is at work) and after-hours dealership drop-offs are handled.
+- [Spanish Fork, UT](https://servicetowingutah.com/service-areas/spanish-fork): specialty transport only — luxury, exotic, performance and premium EV, classic and collector cars including restored cars and vintage pickups, and long-distance towing to dealerships and specialty shops. These jobs are planned rather than rushed, scheduled around the vehicle, access at both ends and destination. Roadside problems can also be handled by calling.
+
+### Also served (no dedicated page)
+
+Riverton, Herriman, South Jordan, Sandy, Lehi, Alpine and Highland.
+
+### Broader accident recovery area
+
+- Salt Lake County: Bluffdale, Draper, Riverton, Herriman, South Jordan, Sandy, Salt Lake City, Murray, Holladay and Cottonwood Heights.
+- Utah County: Lehi, Alpine, Highland, American Fork, Saratoga Springs, Pleasant Grove, Orem, Provo, Mapleton and Spanish Fork.
+- Long-distance runs to other parts of Utah and neighbouring states are a normal part of the week. If you are outside the listed areas, call and dispatch will tell you plainly whether the run makes sense for your vehicle.
+
+## How a call works
+
+1. You tell us what happened: where the car is, what it is, and whether it rolls, steers and brakes. A photo of its position helps if it is safe to take one.
+2. We plan the load before we move: clearance, wheel type, tow mode, access at both ends. If something does not add up, we ask before the truck is on its way.
+3. The vehicle is strapped and photographed: four wheels strapped, nothing hooked to a control arm, and photos taken before it moves so there is a record of its condition.
+4. Delivery is confirmed with you: you know where the car is going before it leaves, and we confirm when it arrives. If plans change mid-run, we call.
+
+## Accident recovery and insurance
+
+- Steps: call with location and what happened; operator evaluates the vehicle and recovers/loads it safely; transport to our storage facility, your preferred collision repair shop or a dealership; with your authorization we provide towing and storage documentation and communicate with your insurance representative.
+- Direct billing may be available when coverage and billing arrangements are confirmed — you may not need to pay covered towing and storage charges upfront.
+- Insurers we can assist with include State Farm, Progressive, Allstate, GEICO, Bear River Mutual, USAA, Farmers Insurance, Liberty Mutual, Auto-Owners Insurance, Farm Bureau, Safeco and American Family Insurance. Other insurers: call and ask.
+- You choose where the vehicle goes: our storage facility, your preferred collision shop, a dealership or another suitable destination. Destination is confirmed before the vehicle moves.
+- If someone you love (teenager, spouse, family member) is in an accident, you can request recovery on their behalf even if you cannot be there; dispatch shares an estimated arrival time and keeps you informed with their permission.
+
+## Vehicle protection in transit
+
+- Every vehicle is strapped at the wheels with ratchet straps, not hooked through a frame rail, and photographed before it moves.
+- Flatbeds: deck checked for debris, ramps aligned, load re-checked after the first few hundred metres.
+- Wheel-lift jobs: vehicle lifted with the tow dolly and secured with safety chains in addition to the primary hold.
+- For low cars, boards and a longer approach are used if needed; if the safest option differs from what was requested, we say so before starting.
+
+## Winter on the corridor
+
+From December through March, brine and slush hide wheel damage, the grade at Point of the Mountain ices first, and a car that looks safe on the shoulder can be in a worse position quickly. Winter runs are planned with extra time, and we may recommend moving the car somewhere close and finishing in daylight when that is safer.
+
+## Customer reviews (4.6 from 78 Google reviews)
+
+Names and initials shown on the site: Su-Ellen Shepherd (SS), Mem Jenkins (MJ), Chelsey Gooch (CG), Seth Hunt (SH), Bob Farrer (BF), Caden Beardall (CB), Natalia Vergara (NV).
+
+- Su-Ellen Shepherd: car died; service was helpful, smooth and quick.
+- Mem Jenkins: phone answered, prompt texts, extra-tall and long cargo van handled with care, kept updated throughout.
+- Chelsey Gooch: quick arrival, no hassle, pleasant communication, car delivered where needed.
+- Seth Hunt: upfront about everything, great communication, quick, fair pricing.
+- Bob Farrer: referred by an insurance company; handled a daughter's flat tyre on the freeway as a top priority.
+- Caden Beardall: helped troubleshoot a difficult situation, kind and helpful, mediated with the shop.
+- Natalia Vergara: called late at night, quick response, photos sent on arrival and after drop-off.
 
 ## Contact
 
 - Phone and text: (801) 900-3869 — tel:+18019003869
-- Message form: https://servicetowingutah.com/contact
+- Message form: https://servicetowingutah.com/contact (Formspree; we call you back)
 - Facebook: https://www.facebook.com/ServicetowingUtah/
 - Instagram: https://www.instagram.com/servicetowing.utah/
 - Google Business Profile: https://share.google/D9SBTqkH8c95z1fKu
 
 ## What we do not publish
 
-- Prices: every job is quoted on the phone, based on the vehicle, the distance and the access at pickup.
+- Prices: every job is quoted on the phone, based on the vehicle, the distance, the access at pickup and any recovery needs. Long-distance runs are quoted by distance and vehicle details.
 - Fixed arrival times: we share an estimated arrival window and call if it changes.
 - Guarantees of a specific outcome beyond what the call confirms; ask dispatch what applies to your vehicle.
+- Branch locations or a network of providers: the company operates from Bluffdale.

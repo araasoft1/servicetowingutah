@@ -46,6 +46,19 @@ export default function HomeAbout() {
                 {paragraph}
               </p>
             ))}
+            <ul className="mt-6 space-y-3">
+              {[
+                "Locally operated since 2012.",
+                "Professional flatbed towing and specialized accident recovery.",
+                "Luxury and EV vehicle transportation.",
+                "Insurance coordination for qualifying accident-related towing.",
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-3 text-body">
+                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 bg-secondary" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>

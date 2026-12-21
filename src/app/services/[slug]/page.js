@@ -3,8 +3,17 @@ import CityHero from "@/components/sections/CityHero";
 import ServiceBody from "@/components/sections/ServiceBody";
 import Services from "@/components/sections/Services";
 import Locations from "@/components/sections/Locations";
-import { business, getService, pageMeta } from "@/lib/business";
+import {
+  business,
+  getService,
+  pageMeta,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdGraph,
+  serviceJsonLd,
+} from "@/lib/business";
 import { getServiceContent } from "@/lib/serviceContent";
+import JsonLd from "@/components/ui/JsonLd";
 
 // export const instant = false;
 
@@ -38,34 +47,20 @@ export default async function ServicePage({ params }) {
   const content = getServiceContent(slug);
   if (!service || !content) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: content.title,
-    serviceType: service.name,
-    description: content.metaDescription,
-    url: `${business.siteUrl}/services/${service.slug}`,
-    areaServed: business.cities.map((city) => ({ "@type": "City", name: `${city.name}, UT` })),
-    provider: {
-      "@type": "AutoWrecker",
-      name: business.name,
-      telephone: business.phoneDisplay,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: business.address.street,
-        addressLocality: business.address.city,
-        addressRegion: business.address.region,
-        postalCode: business.address.postal,
-        addressCountry: business.address.country,
-      },
-    },
-  };
+  const serviceSchema = serviceJsonLd(service, content);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={jsonLdGraph(
+          serviceSchema,
+          faqJsonLd(content.faqs),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: content.metaTitle, path: `/services/${service.slug}` },
+          ]),
+        )}
       />
       <CityHero
         title={content.title}

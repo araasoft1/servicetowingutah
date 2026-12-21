@@ -4,8 +4,17 @@ import CityHero from "@/components/sections/CityHero";
 import Locations from "@/components/sections/Locations";
 import MapSnapshot from "@/components/sections/MapSnapshot";
 import Services from "@/components/sections/Services";
-import { business, getCity, pageMeta } from "@/lib/business";
+import {
+  business,
+  getCity,
+  pageMeta,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdGraph,
+  providerJsonLd,
+} from "@/lib/business";
 import { getCityContent } from "@/lib/cityContent";
+import JsonLd from "@/components/ui/JsonLd";
 
 // export const instant = false;
 
@@ -61,32 +70,32 @@ export default async function CityPage({ params }) {
   const content = getCityContent(slug);
   if (!city || !content) notFound();
 
-  const jsonLd = {
+  const url = `${business.siteUrl}/service-areas/${city.slug}`;
+  const citySchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
     name: content.title,
-    serviceType: content.services[0],
+    serviceType: content.services.join(", "),
     description: descriptions[slug],
-    provider: {
-      "@type": "AutoWrecker",
-      name: business.name,
-      telephone: business.phoneDisplay,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: business.address.street,
-        addressLocality: business.address.city,
-        addressRegion: business.address.region,
-        postalCode: business.address.postalCode,
-        addressCountry: business.address.country,
-      },
-    },
+    provider: providerJsonLd(),
     areaServed: { "@type": "City", name: `${city.name}, ${business.address.region}` },
-    url: `${business.siteUrl}/service-areas/${city.slug}`,
+    url,
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd
+        data={jsonLdGraph(
+          citySchema,
+          faqJsonLd(content.faqs),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Locations", path: "/locations" },
+            { name: `${city.name}, UT`, path: `/service-areas/${city.slug}` },
+          ]),
+        )}
+      />
       <CityHero title={content.title} image={content.photo} imageAlt={content.photoAlt} {...ctas[slug]} />
       <CityBody city={city} content={content} {...bodyPhotos[slug]} />
       <Services />

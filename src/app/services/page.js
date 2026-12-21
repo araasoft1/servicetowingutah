@@ -5,19 +5,50 @@ import PhotoWall from "@/components/sections/PhotoWall";
 import ServiceCards from "@/components/sections/ServiceCards";
 import ServicesIntro from "@/components/sections/ServicesIntro";
 import WhyTrustUs from "@/components/sections/WhyTrustUs";
-import { pageMeta } from "@/lib/business";
+import {
+  business,
+  pageMeta,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  itemListJsonLd,
+  jsonLdGraph,
+  webPageJsonLd,
+} from "@/lib/business";
 import { servicesArticle } from "@/lib/content";
+import JsonLd from "@/components/ui/JsonLd";
+
+const title = "Towing Services in Bluffdale, Draper & Spanish Fork";
+const description =
+  "Accident recovery, flatbed and EV transport, roadside assistance, and commercial fleet towing across northern Utah.";
 
 export const metadata = pageMeta({
-  title: "Services",
-  description:
-    "Accident recovery, flatbed and EV transport, roadside assistance, and commercial fleet towing across northern Utah.",
+  title,
+  description,
   path: "/services",
 });
 
 export default function ServicesPage() {
+  const faqs = servicesArticle.blocks.find((block) => block.type === "faq")?.items;
+
   return (
     <>
+      <JsonLd
+        data={jsonLdGraph(
+          webPageJsonLd({ type: "CollectionPage", title, description, path: "/services" }),
+          itemListJsonLd({
+            name: "Towing services",
+            items: business.services.map((service) => ({
+              name: service.name,
+              path: `/services/${service.slug}`,
+            })),
+          }),
+          faqJsonLd(faqs),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        )}
+      />
       <ServicesIntro />
       <PhotoWall />
       <ServiceCards />

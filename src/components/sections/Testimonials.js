@@ -1,8 +1,14 @@
-import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { Marquee } from "@/components/ui/marquee";
 import { business } from "@/lib/business";
+
+function getInitials(name) {
+  const parts = name.trim().split(/\s+/);
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return `${first}${last}`.toUpperCase();
+}
 
 export default function Testimonials() {
   return (
@@ -21,14 +27,12 @@ export default function Testimonials() {
               className="flex h-[24rem] w-[19rem] shrink-0 flex-col rounded-panel border border-black/10 bg-paper p-6 sm:h-[26rem] sm:w-[24rem]"
             >
               <div className="flex items-center gap-3">
-                <Image
-                  src={item.avatar}
-                  alt=""
-                  width={56}
-                  height={56}
-                  sizes="56px"
-                  className="size-14 shrink-0 rounded-full border border-black/10 object-cover"
-                />
+                <span
+                  aria-hidden="true"
+                  className="grid size-14 shrink-0 place-items-center rounded-full border border-black/10 bg-neutral-300 text-lg font-black text-black"
+                >
+                  {getInitials(item.name)}
+                </span>
                 <figcaption className="text-body-sm font-bold uppercase tracking-wide">
                   {item.name}
                 </figcaption>

@@ -56,20 +56,17 @@ export default function Footer() {
         <div>
           <h2 className="mb-4 text-body-sm font-bold uppercase tracking-wide">Service areas</h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-body-sm">
-            {business.cities
-              .filter((city) => city.slug)
-              .map((city) => (
-                <li key={city.name}>
+            {business.cities.map((city) => (
+              <li key={city.name}>
+                {city.slug ? (
                   <Link href={`/service-areas/${city.slug}`} className="hover:underline">
                     {city.name}
                   </Link>
-                </li>
-              ))}
-            {business.cities
-              .filter((city) => !city.slug)
-              .map((city) => (
-                <li key={city.name}>{city.name}</li>
-              ))}
+                ) : (
+                  city.name
+                )}
+              </li>
+            ))}
           </ul>
         </div>
 

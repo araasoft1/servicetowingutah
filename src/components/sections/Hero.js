@@ -61,20 +61,20 @@ export default function Hero({ title, description, points = [], video = true }) 
             Serving Salt Lake and Utah counties along I-15.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href={business.phoneHref}
+              className="inline-flex items-center gap-3 rounded-xl bg-[#e45a08] px-6 py-3 text-[1.02rem] font-black text-black transition-colors duration-200 hover:bg-[#c94e06] hover:text-white"
+            >
+              <Phone size={22} weight="bold" aria-hidden="true" />
+              Call Now
+            </a>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 rounded-xl bg-[#e45a08] px-6 py-3 text-[1.02rem] font-black text-black transition-colors duration-200 hover:bg-[#c94e06] hover:text-white"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-white bg-black/80 px-6 py-3 text-[1.02rem] font-black text-white transition-colors duration-200 hover:bg-white hover:text-black"
             >
               Request a Tow
               <ArrowUpRight size={22} weight="bold" aria-hidden="true" />
             </Link>
-            <a
-              href={business.phoneHref}
-              className="inline-flex items-center gap-3 rounded-xl border-2 border-white bg-black/80 px-6 py-3 text-[1.02rem] font-black text-white transition-colors duration-200 hover:bg-white hover:text-black"
-            >
-              <Phone size={22} weight="bold" aria-hidden="true" />
-              Call Dispatch
-            </a>
           </div>
         </div>
       </Container>
