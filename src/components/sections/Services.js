@@ -8,7 +8,7 @@ import { business } from "@/lib/business";
 
 export default function Services({ heading = "Services" }) {
   return (
-    <Section id="services" tone="light" full className="py-14 sm:py-16">
+    <Section id="services" tone="light" full className="py-14 sm:py-16 lg:h-screen lg:py-0">
       <Container>
         <SectionHeader title={heading} />
 
@@ -17,7 +17,7 @@ export default function Services({ heading = "Services" }) {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex flex-col overflow-hidden rounded-panel border border-black/10 bg-paper transition duration-300 hover:-translate-y-1 hover:border-black/20 hover:shadow-pill"
+              className="group flex flex-col overflow-hidden rounded-panel  bg-paper transition duration-300 hover:-translate-y-1 hover:border-black/20 hover:shadow-pill"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image

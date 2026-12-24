@@ -5,7 +5,12 @@ import { homeFaqs } from "@/lib/faqContent";
 
 export default function FAQ() {
   return (
-    <Section id="faq" tone="light" className="border-t border-black/10">
+    <Section
+      id="faq"
+      tone="light"
+      padded={false}
+      className="border-t border-black/10 py-16 sm:py-20 lg:h-screen lg:pb-6 lg:pt-28"
+    >
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -27,7 +32,7 @@ export default function FAQ() {
             </a>
           </div>
 
-          <div className="border-t border-black/15 lg:col-span-7">
+          <div className="border-t border-black/15 lg:col-span-7 lg:max-h-[calc(100svh-10rem)] lg:overflow-y-auto lg:pr-2">
             {homeFaqs.map((faq) => (
               <details key={faq.q} className="group border-b border-black/15">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 text-body font-bold">

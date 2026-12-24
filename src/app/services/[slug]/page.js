@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import CityHero from "@/components/sections/CityHero";
 import ServiceBody from "@/components/sections/ServiceBody";
+import LogisticsPartner from "@/components/sections/LogisticsPartner";
 import Services from "@/components/sections/Services";
 import Locations from "@/components/sections/Locations";
 import {
@@ -69,6 +70,9 @@ export default async function ServicePage({ params }) {
         {...(ctaLabels[service.slug] || {})}
       />
       <ServiceBody service={service} content={content} />
+      {(service.slug === "commercial" || service.slug === "accident-recovery") && (
+        <LogisticsPartner />
+      )}
       <Services heading="What we do" />
       <Locations heading="Where we work" />
     </>

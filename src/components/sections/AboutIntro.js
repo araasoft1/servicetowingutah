@@ -13,7 +13,7 @@ export default function AboutIntro() {
     <Section
       tone="light"
       padded={false}
-      className="min-h-[calc(100svh-5.5rem)] py-12 sm:py-14"
+      className="min-h-[calc(100svh-5.5rem)] py-12 sm:py-14 lg:min-h-screen lg:pt-28"
     >
       <Container>
         <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-14">

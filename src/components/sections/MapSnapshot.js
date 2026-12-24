@@ -7,7 +7,7 @@ const embedSrc =
 
 export default function MapSnapshot() {
   return (
-    <Section tone="light">
+    <Section tone="light" padded={false} className="py-16 sm:py-20 lg:h-screen lg:pb-8 lg:pt-24">
       <Container>
         <h2 className="sr-only">Find us</h2>
 
@@ -15,7 +15,7 @@ export default function MapSnapshot() {
           <iframe
             src={embedSrc}
             title={`Map to ${business.name}, ${business.address.street}, ${business.address.city}, ${business.address.region}`}
-            className="block h-[300px] w-full border-0 sm:h-[400px] lg:h-[460px]"
+            className="block h-[300px] w-full border-0 sm:h-[400px] lg:h-[min(62vh,640px)]"
             loading="lazy"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"

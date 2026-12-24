@@ -1,0 +1,12 @@
+/* Initial collapsed state of the services panel. Left-aligned on mobile so the
+ * sheet matches the "Services" tab before hydration; centered 1/3 on desktop.
+ * The scroll handler overwrites this inline once it measures the real tab. */
+.takeover-panel {
+  clip-path: inset(calc(100% - 5.5rem) calc(100% - 8.75rem) 0 0.75rem round 28px 28px 0 0);
+}
+
+@media (min-width: 1024px) {
+  .takeover-panel {
+    clip-path: inset(calc(100% - 7rem) 33.333% 0 33.333% round 28px 28px 0 0);
+  }
+}

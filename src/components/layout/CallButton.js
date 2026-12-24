@@ -53,9 +53,10 @@ export default function CallButton() {
     <a
       ref={buttonRef}
       href={business.phoneHref}
+      data-call-button
       aria-label={`Call ${business.name} at ${business.phoneDisplay}`}
       style={{ bottom: "calc(var(--call-button-bottom, 1.625rem) + env(safe-area-inset-bottom))" }}
-      className="fixed right-4 z-40 flex items-center gap-2.5 rounded-full bg-secondary py-2.5 pl-5 pr-2.5 font-black text-black shadow-pill transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-px sm:right-6"
+      className="fixed right-4 z-40 flex items-center gap-2.5 rounded-full bg-secondary py-2.5 pl-5 pr-2.5 font-black text-black shadow-pill transition-[transform,opacity] duration-200 hover:-translate-y-0.5 active:translate-y-px sm:right-6"
     >
       <span className="text-[1.05rem] leading-none">{business.phoneDisplay}</span>
       <span className="grid size-9 place-items-center rounded-full bg-black text-secondary">

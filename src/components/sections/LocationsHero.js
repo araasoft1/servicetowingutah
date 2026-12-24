@@ -6,7 +6,7 @@ import { business } from "@/lib/business";
 
 export default function LocationsHero() {
   return (
-    <section className="flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden bg-primary text-white">
+    <section className="flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden bg-primary text-white lg:min-h-screen">
       <div aria-hidden="true" className="absolute inset-0">
         <Image
           src={business.locationsHeroImage}

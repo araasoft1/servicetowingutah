@@ -6,7 +6,7 @@ export default function LegalPage({ title, updated, sections }) {
     <Section
       tone="light"
       padded={false}
-      className="relative overflow-hidden py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden py-12 sm:py-16 lg:pt-28 lg:pb-20"
     >
       <div aria-hidden="true" className="topo-bg pointer-events-none absolute inset-0 opacity-60" />
 

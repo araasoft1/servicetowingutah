@@ -3,7 +3,7 @@ import Section from "@/components/ui/Section";
 
 export default function ServicesIntro() {
   return (
-    <Section tone="light" padded={false} className="py-16 sm:py-20">
+    <Section tone="light" padded={false} className="py-16 sm:py-20 lg:pt-28">
       <Container>
         <h1 className="max-w-[20ch] text-heading font-black uppercase">Services</h1>
 

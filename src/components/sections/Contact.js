@@ -12,7 +12,7 @@ export default function Contact() {
       id="contact"
       tone="light"
       padded={false}
-      className="relative min-h-[calc(100svh-5.5rem)] overflow-hidden py-4"
+      className="relative min-h-[calc(100svh-5.5rem)] overflow-hidden py-4 lg:min-h-screen lg:pt-24"
     >
       <div aria-hidden="true" className="topo-bg pointer-events-none absolute inset-0 opacity-70" />
 

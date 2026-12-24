@@ -11,7 +11,7 @@ const hasHeroVideo = fs.existsSync(heroVideo);
 
 export default function Hero({ title, description, points = [], video = true }) {
   return (
-    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-start overflow-hidden bg-black text-white">
+    <section className="relative flex h-[calc(100svh-4.75rem)] items-start overflow-hidden bg-black text-white lg:h-screen">
       <div aria-hidden="true" className="absolute inset-0">
         <Image
           src={business.heroImage}
@@ -47,12 +47,9 @@ export default function Hero({ title, description, points = [], video = true }) 
         className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
       />
 
-      <Container className="relative w-full pb-10 pt-10 sm:pt-14">
+      <Container className="relative w-full pb-10 pt-10 sm:pt-14 lg:pt-40">
         <div className="max-w-3xl text-left">
-          <p className="text-body font-black uppercase tracking-[0.18em] text-[#e45a08]">
-            Serving Utah 2012-2027
-          </p>
-          <h1 className="mt-5 text-[clamp(2.15rem,1.3rem+3.6vw,4.25rem)] font-black leading-[0.95] tracking-tight">
+          <h1 className="text-[clamp(2.15rem,1.3rem+3.6vw,4.25rem)] font-black leading-[0.95] tracking-tight">
             24/7 Towing &amp;
             <br />
             Accident Recovery

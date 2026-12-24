@@ -1,10 +1,8 @@
 import Hero from "@/components/sections/Hero";
+import ServicesTakeover from "@/components/sections/ServicesTakeover";
 import HomeAbout from "@/components/sections/HomeAbout";
 import Testimonials from "@/components/sections/Testimonials";
-import Gallery from "@/components/sections/Gallery";
-import Services from "@/components/sections/Services";
 import TransportationProcess from "@/components/sections/TransportationProcess";
-import LogisticsPartner from "@/components/sections/LogisticsPartner";
 import Locations from "@/components/sections/Locations";
 import MapSnapshot from "@/components/sections/MapSnapshot";
 import FAQ from "@/components/sections/FAQ";
@@ -31,18 +29,18 @@ export default function Home() {
           faqJsonLd(homeFaqs)
         )}
       />
-      <Hero
-        title="Towing in Bluffdale, Utah"
-        description="Flatbed towing, accident recovery and roadside help for luxury, electric and everyday vehicles, day or night, along the I-15 corridor."
-      />
-      <HomeAbout />
+      <ServicesTakeover>
+        <Hero
+          title="Towing in Bluffdale, Utah"
+          description="Flatbed towing, accident recovery and roadside help for luxury, electric and everyday vehicles, day or night, along the I-15 corridor."
+        />
+      </ServicesTakeover>
       <Testimonials />
-      <Gallery />
-      <Services />
       <TransportationProcess />
-      <LogisticsPartner />
       <Locations />
       <MapSnapshot />
+      <HomeAbout />
+      {/* <Gallery /> */}
       <FAQ />
     </>
   );

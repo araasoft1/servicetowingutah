@@ -1,0 +1,63 @@
+.process-line,
+.process-glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.process-line {
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 3;
+}
+
+.process-glow {
+  stroke-width: 4;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.process-glow-wide {
+  stroke-width: 18;
+  opacity: 0.18;
+  filter: blur(7px);
+}
+
+.process-glow-mid {
+  stroke-width: 9;
+  opacity: 0.32;
+  filter: blur(2.5px);
+}
+
+.process-glow-core {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 6px rgba(228, 90, 8, 0.85))
+    drop-shadow(0 0 16px rgba(228, 90, 8, 0.5));
+}
+
+.process-step {
+  transition: opacity 0.3s ease;
+}
+
+.process-step[data-reached="false"] {
+  opacity: 0.45;
+}
+
+.process-step[data-reached="true"] {
+  opacity: 1;
+}
+
+.process-step h3 {
+  transition: color 0.3s ease;
+}
+
+.process-step[data-reached="true"] h3 {
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-glow,
+  .process-step,
+  .process-step h3 {
+    transition: none;
+  }
+}

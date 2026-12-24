@@ -5,7 +5,7 @@ import { business } from "@/lib/business";
 
 export default function CityHero({ title, image, imageAlt, primaryLabel, secondaryLabel = "Request a tow" }) {
   return (
-    <section className="relative flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden bg-primary text-white">
+    <section className="relative flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden bg-primary text-white lg:min-h-screen">
       <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-primary/05 to-primary/05" />
 

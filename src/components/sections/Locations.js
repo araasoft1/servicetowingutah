@@ -15,7 +15,12 @@ const orderedCities = [...business.cities].sort((a, b) => {
 
 export default function Locations({ heading = "Where we work" }) {
   return (
-    <Section id="locations" tone="light">
+    <Section
+      id="locations"
+      tone="light"
+      padded={false}
+      className="py-16 sm:py-20 lg:h-screen lg:py-0"
+    >
       <div aria-hidden="true" className="topo-bg absolute inset-0" />
 
       <Container className="relative">
