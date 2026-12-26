@@ -42,9 +42,7 @@ export default function ServicesTakeover({ children }) {
   const panelRef = useRef(null);
   const contentRef = useRef(null);
   const tabRef = useRef(null);
-  const textWindowRef = useRef(null);
-  const textRefs = useRef([]);
-  const imageRefs = useRef([]);
+  const rowRefs = useRef([]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -52,8 +50,7 @@ export default function ServicesTakeover({ children }) {
     const panel = panelRef.current;
     const content = contentRef.current;
     const tab = tabRef.current;
-    const textWindow = textWindowRef.current;
-    if (!track || !sticky || !panel || !content || !tab || !textWindow) {
+    if (!track || !sticky || !panel || !content || !tab) {
       return undefined;
     }
 
@@ -66,7 +63,6 @@ export default function ServicesTakeover({ children }) {
       const stickyRect = sticky.getBoundingClientRect();
       return {
         stickyTop: parseFloat(getComputedStyle(sticky).top) || 0,
-        textHeight: textWindow.clientHeight,
       };
     };
 
@@ -81,7 +77,7 @@ export default function ServicesTakeover({ children }) {
 
     const update = () => {
       frameRequest = 0;
-      const { stickyTop, textHeight } = metrics;
+      const { stickyTop } = metrics;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
       const pinStart = trackTop - stickyTop;
       const distance = track.offsetHeight - sticky.offsetHeight;
@@ -130,43 +126,38 @@ export default function ServicesTakeover({ children }) {
 
       setCallButtonHidden(progress > 0.004 && progress < 0.996);
 
-      // Images float in and out on scroll: the active image drifts up and fades
-      // away while the next one rises from below and fades in.
+      // Each service is a full row (text one side, image the other, sides
+      // alternating). On scroll the active row floats up and out while the
+      // next one floats up from below and fades in over it.
       const float = isLast ? 0 : move * move * (3 - 2 * move);
-      imageRefs.current.forEach((el, j) => {
+      rowRefs.current.forEach((el, j) => {
         if (!el) return;
         if (j === idx) {
           el.style.visibility = "visible";
           el.style.zIndex = "2";
           el.style.opacity = String(1 - float);
-          el.style.transform = `translate3d(0, ${-float * 26}%, 0) scale(${1 - float * 0.06}) rotate(${-float * 1.4}deg)`;
-          el.setAttribute("aria-hidden", j === nearest ? "false" : "true");
+          el.style.transform = `translate3d(0, ${-float * 18}%, 0)`;
+          const isNearest = j === nearest;
+          el.style.pointerEvents = isNearest ? "auto" : "none";
+          el.inert = !isNearest;
+          el.setAttribute("aria-hidden", isNearest ? "false" : "true");
         } else if (!isLast && j === idx + 1) {
           el.style.visibility = "visible";
           el.style.zIndex = "3";
           el.style.opacity = String(float);
-          el.style.transform = `translate3d(0, ${(1 - float) * 26}%, 0) scale(${0.94 + float * 0.06}) rotate(${(1 - float) * 1.4}deg)`;
+          el.style.transform = `translate3d(0, ${(1 - float) * 18}%, 0)`;
+          el.style.pointerEvents = "none";
+          el.inert = true;
           el.setAttribute("aria-hidden", "true");
         } else {
           el.style.visibility = "hidden";
           el.style.zIndex = "1";
           el.style.opacity = "0";
-          el.style.transform = "translate3d(0, 26%, 0) scale(0.94)";
+          el.style.transform = "translate3d(0, 18%, 0)";
+          el.style.pointerEvents = "none";
+          el.inert = true;
           el.setAttribute("aria-hidden", "true");
         }
-      });
-
-      // Text flows upward like normal page scroll; no per-character animation.
-      textRefs.current.forEach((el, j) => {
-        if (!el) return;
-        const delta = (j - rawPosition) * textHeight;
-        const inRange = Math.abs(delta) < textHeight * 1.3;
-        el.style.visibility = inRange ? "visible" : "hidden";
-        el.style.transform = `translate3d(0, ${delta}px, 0)`;
-        const isNearest = j === nearest;
-        el.style.pointerEvents = isNearest ? "auto" : "none";
-        el.inert = !isNearest;
-        el.setAttribute("aria-hidden", isNearest ? "false" : "true");
       });
     };
 
@@ -183,7 +174,6 @@ export default function ServicesTakeover({ children }) {
     observer.observe(track);
     observer.observe(sticky);
     observer.observe(tab);
-    observer.observe(textWindow);
     desktopQuery.addEventListener("change", resize);
 
     update();
@@ -226,75 +216,71 @@ export default function ServicesTakeover({ children }) {
             className="relative z-10 flex h-full flex-col px-6 pb-5 pt-5 sm:px-10 sm:pb-6 sm:pt-6 lg:px-16 lg:pb-8 lg:pt-28"
             style={{ opacity: 0, transform: "translate3d(0, 18px, 0)", pointerEvents: "none" }}
           >
-            <div className="grid min-h-0 flex-1 gap-5 md:grid-cols-12 md:gap-8 lg:gap-10">
-              <div
-                ref={textWindowRef}
-                className="relative h-[200px] overflow-hidden md:col-span-6 md:h-auto md:min-h-0"
-              >
-                {services.map((service, i) => (
+            <div className="relative min-h-0 flex-1">
+              {services.map((service, i) => {
+                const reversed = i % 2 === 1;
+                return (
                   <div
                     key={service.slug}
                     ref={(el) => {
-                      textRefs.current[i] = el;
+                      rowRefs.current[i] = el;
                     }}
-                    style={{ visibility: "hidden" }}
+                    style={{ visibility: "hidden", opacity: 0 }}
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 flex h-full flex-col justify-center"
+                    className="absolute inset-0 grid min-h-0 items-center gap-4 will-change-transform md:grid-cols-12 md:gap-8 lg:gap-10"
                   >
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-[clamp(2rem,1.35rem+2.6vw,4.25rem)] font-black uppercase leading-[0.92] tracking-tight text-black transition-colors duration-200 hover:text-secondary"
-                    >
-                      {service.cardName}
-                    </Link>
-                    <p className="mt-4 max-w-md text-[clamp(0.95rem,0.88rem+0.35vw,1.15rem)] leading-relaxed text-black/70">
-                      {service.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex min-h-0 flex-col items-center justify-center gap-3 md:col-span-6">
-                <div className="relative h-[min(28vh,220px)] w-full max-w-[32rem] shrink-0 md:h-[min(40vh,320px)]">
-                  {services.map((service, i) => (
                     <div
-                      key={service.slug}
-                      ref={(el) => {
-                        imageRefs.current[i] = el;
-                      }}
-                      style={{ visibility: "hidden", opacity: 0 }}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] border border-black/10 bg-primary shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] will-change-transform"
+                      className={`flex flex-col justify-center md:col-span-6 ${
+                        reversed ? "md:order-2" : "md:order-1"
+                      }`}
                     >
-                      <Image
-                        src={service.image}
-                        alt={service.imageAlt}
-                        fill
-                        sizes="(max-width: 767px) 92vw, 512px"
-                        className="object-cover"
-                        draggable={false}
-                      />
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="text-[clamp(2rem,1.35rem+2.6vw,4.25rem)] font-black uppercase leading-[0.92] tracking-tight text-black transition-colors duration-200 hover:text-secondary"
+                      >
+                        {service.cardName}
+                      </Link>
+                      <p className="mt-4 max-w-md text-[clamp(0.95rem,0.88rem+0.35vw,1.15rem)] leading-relaxed text-black/70">
+                        {service.description}
+                      </p>
                     </div>
-                  ))}
-                </div>
 
-                <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-center gap-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 text-body-sm font-bold text-white transition-colors duration-200 hover:bg-secondary hover:text-black"
-                  >
-                    Book a Tow
-                    <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={business.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-3 text-body-sm font-bold text-black transition-colors duration-200 hover:bg-black hover:text-white"
-                  >
-                    <Phone size={18} weight="bold" aria-hidden="true" />
-                    Call Now
-                  </a>
-                </div>
-              </div>
+                    <div
+                      className={`flex min-h-0 flex-col items-center justify-center gap-3 md:col-span-6 ${
+                        reversed ? "md:order-1" : "md:order-2"
+                      }`}
+                    >
+                      <div className="relative h-[min(28vh,220px)] w-full max-w-[32rem] shrink-0 overflow-hidden rounded-[24px] border border-black/10 bg-primary shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] md:h-[min(36vh,300px)]">
+                        <Image
+                          src={service.image}
+                          alt={service.imageAlt}
+                          fill
+                          sizes="(max-width: 767px) 92vw, 512px"
+                          className="object-cover"
+                          draggable={false}
+                        />
+                      </div>
+
+                      <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-center gap-3">
+                        <Link
+                          href="/contact"
+                          className="inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 text-body-sm font-bold text-white transition-colors duration-200 hover:bg-secondary hover:text-black"
+                        >
+                          Book a Tow
+                          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+                        </Link>
+                        <a
+                          href={business.phoneHref}
+                          className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-3 text-body-sm font-bold text-black transition-colors duration-200 hover:bg-black hover:text-white"
+                        >
+                          <Phone size={18} weight="bold" aria-hidden="true" />
+                          Call Now
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="mt-4 shrink-0 text-left text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] font-medium leading-snug">
