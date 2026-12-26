@@ -11,9 +11,15 @@
   stroke-width: 3;
 }
 
+.process-timeline {
+  view-timeline-name: --process-line;
+  view-timeline-axis: block;
+}
+
 .process-glow {
   stroke-width: 4;
-  transition: stroke-dashoffset 80ms linear;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
 }
 
 .process-glow-wide {
@@ -35,29 +41,48 @@
 }
 
 .process-step {
-  transition: opacity 0.3s ease;
-}
-
-.process-step[data-reached="false"] {
-  opacity: 0.45;
-}
-
-.process-step[data-reached="true"] {
   opacity: 1;
 }
 
-.process-step h3 {
-  transition: color 0.3s ease;
+@keyframes process-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.process-step[data-reached="true"] h3 {
-  color: #000;
+@keyframes process-step-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Pure CSS scroll-driven animation — no JS. Browsers without support show
+   the full line and all steps at full opacity. */
+@supports (animation-timeline: view()) {
+  .process-glow {
+    animation: process-draw linear both;
+    animation-timeline: --process-line;
+    animation-range: cover 12% cover 88%;
+  }
+
+  .process-step {
+    animation: process-step-in linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% entry 70%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .process-glow,
-  .process-step,
-  .process-step h3 {
-    transition: none;
+  .process-step {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }

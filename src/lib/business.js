@@ -146,6 +146,21 @@ export const business = {
         "Documentation and invoicing for your records",
       ],
     },
+    {
+      slug: "transport",
+      name: "Long-distance & intercity transport",
+      cardName: "Long-distance",
+      image: "/images/photos/flatbed-lake-mountains.webp",
+      imageAlt: "Service Towing Utah flatbed truck on the highway with mountains in the background",
+      tagline: "Long-distance, intercity and in-city flatbed transport for vehicles, equipment and specialty loads.",
+      includes: [
+        "Long-distance and intercity vehicle transport",
+        "In-city pickups and deliveries",
+        "Long-haul flatbed moves across Utah and beyond",
+        "Equipment, machinery and specialty loads within flatbed limits",
+        "Scheduled fleet, dealership and auction transfers",
+      ],
+    },
   ],
   cities: [
     { name: "Bluffdale", slug: "bluffdale", image: "/images/locations/bluffdale.webp" },

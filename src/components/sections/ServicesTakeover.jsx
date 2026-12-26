@@ -17,6 +17,8 @@ const descriptions = {
     "Help at the roadside when the car cannot move itself. No-starts, lockouts, tyre damage and ditch winch-outs - we come out and move it safely.",
   commercial:
     "Fleet moves and long-distance transport for businesses. Scheduled moves between sites, vans, pickups and box trucks with documentation for your records.",
+  transport:
+    "Long-distance, intercity and in-city flatbed transport for vehicles, equipment and specialty loads - planned, photographed and delivered on schedule.",
 };
 
 const services = business.services.map((service) => ({
@@ -128,23 +130,28 @@ export default function ServicesTakeover({ children }) {
 
       setCallButtonHidden(progress > 0.004 && progress < 0.996);
 
-      // Vertical image sweep: the current image exits upward while the next rises from below.
+      // Images float in and out on scroll: the active image drifts up and fades
+      // away while the next one rises from below and fades in.
+      const float = isLast ? 0 : move * move * (3 - 2 * move);
       imageRefs.current.forEach((el, j) => {
         if (!el) return;
         if (j === idx) {
           el.style.visibility = "visible";
           el.style.zIndex = "2";
-          el.style.transform = `translate3d(0, ${isLast ? 0 : -move * 100}%, 0)`;
+          el.style.opacity = String(1 - float);
+          el.style.transform = `translate3d(0, ${-float * 26}%, 0) scale(${1 - float * 0.06}) rotate(${-float * 1.4}deg)`;
           el.setAttribute("aria-hidden", j === nearest ? "false" : "true");
         } else if (!isLast && j === idx + 1) {
           el.style.visibility = "visible";
           el.style.zIndex = "3";
-          el.style.transform = `translate3d(0, ${(1 - move) * 100}%, 0)`;
+          el.style.opacity = String(float);
+          el.style.transform = `translate3d(0, ${(1 - float) * 26}%, 0) scale(${0.94 + float * 0.06}) rotate(${(1 - float) * 1.4}deg)`;
           el.setAttribute("aria-hidden", "true");
         } else {
           el.style.visibility = "hidden";
           el.style.zIndex = "1";
-          el.style.transform = "translate3d(0, 100%, 0)";
+          el.style.opacity = "0";
+          el.style.transform = "translate3d(0, 26%, 0) scale(0.94)";
           el.setAttribute("aria-hidden", "true");
         }
       });
@@ -248,16 +255,16 @@ export default function ServicesTakeover({ children }) {
               </div>
 
               <div className="flex min-h-0 flex-col items-center justify-center gap-3 md:col-span-6">
-                <div className="relative h-[min(28vh,220px)] w-full max-w-[32rem] shrink-0 overflow-hidden rounded-[24px] border border-black/10 bg-primary shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] md:h-[min(40vh,320px)]">
+                <div className="relative h-[min(28vh,220px)] w-full max-w-[32rem] shrink-0 md:h-[min(40vh,320px)]">
                   {services.map((service, i) => (
                     <div
                       key={service.slug}
                       ref={(el) => {
                         imageRefs.current[i] = el;
                       }}
-                      style={{ visibility: "hidden" }}
+                      style={{ visibility: "hidden", opacity: 0 }}
                       aria-hidden="true"
-                      className="absolute inset-0 overflow-hidden will-change-transform"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] border border-black/10 bg-primary shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] will-change-transform"
                     >
                       <Image
                         src={service.image}
@@ -271,7 +278,7 @@ export default function ServicesTakeover({ children }) {
                   ))}
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
+                <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-center gap-3">
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 text-body-sm font-bold text-white transition-colors duration-200 hover:bg-secondary hover:text-black"

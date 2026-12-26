@@ -1,9 +1,8 @@
 import CityCards from "@/components/sections/CityCards";
 import Gallery from "@/components/sections/Gallery";
 import LongForm from "@/components/sections/LongForm";
-import PhotoWall from "@/components/sections/PhotoWall";
 import ServiceCards from "@/components/sections/ServiceCards";
-import ServicesIntro from "@/components/sections/ServicesIntro";
+import ServicesHero from "@/components/sections/ServicesHero";
 import TransportationProcess from "@/components/sections/TransportationProcess";
 import LogisticsPartner from "@/components/sections/LogisticsPartner";
 import WhyTrustUs from "@/components/sections/WhyTrustUs";
@@ -51,8 +50,7 @@ export default function ServicesPage() {
           ]),
         )}
       />
-      <ServicesIntro />
-      <PhotoWall />
+      <ServicesHero />
       <ServiceCards />
       <TransportationProcess />
       <LongForm article={servicesArticle} seed={2} />

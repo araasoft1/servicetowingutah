@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { Phone } from "@phosphor-icons/react";
 import { business } from "@/lib/business";
 
 export default function CallButton() {
   const buttonRef = useRef(null);
-  const pathname = usePathname();
-  const isContactPage =
-    pathname === "/contact" || pathname === "/contact/" || pathname === "/contact.html";
 
   useEffect(() => {
-    if (isContactPage) return undefined;
     const button = buttonRef.current;
     const footer = document.querySelector("footer");
     if (!button || !footer) return undefined;
@@ -45,9 +40,7 @@ export default function CallButton() {
       window.removeEventListener("resize", schedule);
       observer.disconnect();
     };
-  }, [isContactPage]);
-
-  if (isContactPage) return null;
+  }, []);
 
   return (
     <a

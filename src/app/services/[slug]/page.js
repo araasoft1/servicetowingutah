@@ -19,7 +19,9 @@ import JsonLd from "@/components/ui/JsonLd";
 // export const instant = false;
 
 export function generateStaticParams() {
-  return business.services.map((service) => ({ slug: service.slug }));
+  return business.services
+    .filter((service) => service.slug !== "transport")
+    .map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -40,6 +42,7 @@ const ctaLabels = {
   "flatbed-ev-luxury": { primaryLabel: "Call dispatch", secondaryLabel: "Request transport" },
   "roadside-assistance": { primaryLabel: "Call dispatch", secondaryLabel: "Request a tow" },
   "commercial-fleet": { primaryLabel: "Call dispatch", secondaryLabel: "Request transport" },
+  transport: { primaryLabel: "Call dispatch", secondaryLabel: "Request transport" },
 };
 
 export default async function ServicePage({ params }) {

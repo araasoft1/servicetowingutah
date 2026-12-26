@@ -1,0 +1,24 @@
+.tq-card {
+  box-shadow: 0 40px 90px -25px rgba(0, 0, 0, 0.65);
+}
+
+.tq-step {
+  animation: tq-step-in 240ms ease-out both;
+}
+
+@keyframes tq-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-step {
+    animation: none;
+  }
+}

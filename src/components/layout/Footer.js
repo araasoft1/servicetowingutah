@@ -85,6 +85,14 @@ export default function Footer() {
         <p>
           © 2012-2027 {business.legalName}
         </p>
+        <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/terms-of-service" className="hover:underline">
+            Terms of Service
+          </Link>
+          <Link href="/privacy-policy" className="hover:underline">
+            Privacy Policy
+          </Link>
+        </nav>
         <a
           href={business.credit.href}
           target="_blank"

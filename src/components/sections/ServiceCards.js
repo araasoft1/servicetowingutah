@@ -9,7 +9,7 @@ export default function ServiceCards() {
   return (
     <Section id="service-cards" tone="light" padded={false} className="py-14 sm:py-16">
       <Container>
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
           {business.services.map((service) => (
             <Link
               key={service.slug}
@@ -21,7 +21,7 @@ export default function ServiceCards() {
                   src={service.image}
                   alt={service.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 group-hover:scale-[1.06]"
                 />
                 <span

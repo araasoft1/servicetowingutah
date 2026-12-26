@@ -192,6 +192,71 @@ export const serviceContent = {
       },
     ],
   },
+
+  transport: {
+    title: "Long-Distance & Intercity Transport in Utah",
+    metaTitle: "Long-Distance & Intercity Transport in Utah",
+    metaDescription:
+      "Long-distance, intercity and in-city flatbed transport for vehicles, equipment and specialty loads across Utah. Call (801) 900-3869 or send the transport form.",
+    heroPhoto: "/images/photos/flatbed-lake-mountains.webp",
+    heroAlt: "White flatbed tow truck on the highway with mountains behind it",
+    bodyPhoto: "/images/photos/flatbed-mountains.webp",
+    bodyAlt: "Service Towing Utah flatbed truck on a mountain road",
+    intro: [
+      "Not every transport is an emergency. Sometimes a vehicle needs to get from a dealership in Draper to a buyer two counties away, a work truck has to move between two yards, or a piece of equipment needs a flatbed from one end of the valley to the other. That is where our long-distance and intercity transport service comes in.",
+      "We plan the load around what is actually moving: weight, dimensions, whether it rolls or runs, and how much room we will have at pickup and delivery. Then we quote the run and schedule it. In-city, across the Wasatch Front, or on a long haul across Utah and into neighbouring states, the approach is the same: one dispatcher, one plan, and a driver who confirms before the truck moves.",
+      "If you are not sure whether your load fits a flatbed, send the short form at the top of this page or call. Tell us what it is, roughly how much it weighs and where it is going, and we will tell you plainly whether we can move it.",
+    ],
+    servicesHeading: "What our transport service covers",
+    services: [
+      "Cars, trucks, vans and SUVs moving in-city, between cities or out of state",
+      "Fleet vehicles between yards, dealerships, upfitters and repair shops",
+      "Classic, luxury and electric vehicles on a flatbed, never towed on their wheels",
+      "Equipment, machinery and specialty loads that fit safely on a flatbed",
+      "Auction and private-sale vehicles with photo documentation before loading",
+      "Long-haul runs quoted by distance and planned around pickup and delivery access",
+    ],
+    notes: [
+      {
+        title: "What to tell us for a transport quote",
+        text: "The more you can tell us up front, the firmer the quote. For a vehicle: year, make, model, whether it runs, rolls, steers and brakes, and any damage or modifications. For equipment or cargo: dimensions, approximate weight, lifting or loading points, and whether it is crated. For any load: pickup and drop-off addresses, access limits such as low branches, steep driveways or tight gates, and when it is ready.",
+      },
+      {
+        title: "How distance and timing work",
+        text: "In-city and intercity moves can often be scheduled the same day or next day. Long-haul runs are planned around the route and the hours at both ends. We quote the job as described; if the load is different when we arrive, we call before changing anything. If you only know one address or a rough distance, send that — we can work the rest out on the phone.",
+      },
+      {
+        title: "Vehicle care on long runs",
+        text: "Every vehicle is strapped at the wheels, photographed before it leaves and checked at delivery. For long-distance work we plan stops and overnight storage when needed; storage terms, access and handoff requirements are confirmed before the trip is booked.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you transport vehicles long distance in Utah?",
+        a: "Yes. We handle in-city, intercity and long-haul vehicle transport across Utah and into neighbouring states. Send the load, pickup and drop-off or the approximate distance, and we will come back with a plan and quote.",
+      },
+      {
+        q: "What can you haul besides vehicles?",
+        a: "We can move equipment, machinery and specialty loads that fit safely on a flatbed. Tell us the dimensions, approximate weight and how it is loaded. If it is not a good fit for our trucks, we will say so instead of guessing.",
+      },
+      {
+        q: "How much weight can a flatbed haul?",
+        a: "Weight matters, but so do dimensions and how the load is secured. Send the approximate weight and size and we will confirm the right truck and equipment before you book.",
+      },
+      {
+        q: "Can you move a vehicle that does not run?",
+        a: "Yes. Tell us whether the wheels roll, whether it steers and whether the brakes hold, plus any damage or access limits. That is usually enough to plan the load.",
+      },
+      {
+        q: "Do you charge by the mile?",
+        a: "We quote the job based on the distance, the load, access at both ends and timing. We will not give a distance-only price and then change it once the truck is on site.",
+      },
+      {
+        q: "How far ahead should I book long-distance transport?",
+        a: "Local and intercity moves can often be arranged quickly. Long-haul runs are best booked a few days ahead so the route and delivery window can be planned. Call for urgent availability.",
+      },
+    ],
+  },
 };
 
 export function getServiceContent(slug) {
@@ -201,9 +266,10 @@ export function getServiceContent(slug) {
 export const serviceRelated = {
   "accident-recovery": ["roadside-assistance", "luxury-vintage", "commercial"],
   "roadside-assistance": ["accident-recovery", "ev", "commercial"],
-  "luxury-vintage": ["ev", "commercial", "accident-recovery"],
-  ev: ["luxury-vintage", "roadside-assistance", "commercial"],
-  commercial: ["roadside-assistance", "accident-recovery", "luxury-vintage"],
+  "luxury-vintage": ["ev", "commercial", "transport"],
+  ev: ["luxury-vintage", "roadside-assistance", "transport"],
+  commercial: ["transport", "roadside-assistance", "accident-recovery"],
+  transport: ["commercial", "luxury-vintage", "ev"],
 };
 
 export { PHONE };
