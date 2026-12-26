@@ -24,7 +24,7 @@ export default function TransportHero() {
       <Container className="relative flex w-full flex-col items-center">
         <div className="w-full text-center lg:w-[min(66.666vw,78rem)]">
           <h1 className="mx-auto max-w-4xl text-[clamp(2.35rem,1.45rem+3.8vw,4.25rem)] font-black uppercase leading-[0.88] tracking-tight">
-            Long-distance &amp; intercity transport
+            Transport, Intercity &amp; Long Distance Towing in Utah
           </h1>
           <p className="mx-auto mt-2 max-w-2xl sm:mt-3 lg:mt-4 text-[clamp(1rem,0.94rem+0.35vw,1.15rem)] leading-relaxed text-white/85">
             From an in-city move to a long haul across Utah, we plan the load, quote the run and
