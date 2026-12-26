@@ -148,7 +148,7 @@ export const business = {
     },
     {
       slug: "transport",
-      name: "Long-distance & intercity transport",
+      name: "Transport, Intercity & Long Distance Towing",
       cardName: "Long-distance",
       image: "/images/photos/flatbed-lake-mountains.webp",
       imageAlt: "Service Towing Utah flatbed truck on the highway with mountains in the background",

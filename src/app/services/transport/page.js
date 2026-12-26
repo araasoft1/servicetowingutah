@@ -40,7 +40,7 @@ export default function TransportPage() {
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
-            { name: "Long-distance & intercity transport", path: "/services/transport" },
+            { name: "Transport, Intercity & Long Distance Towing in Utah", path: "/services/transport" },
           ]),
         )}
       />
