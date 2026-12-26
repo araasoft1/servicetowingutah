@@ -194,8 +194,8 @@ export const serviceContent = {
   },
 
   transport: {
-    title: "Long-Distance & Intercity Transport in Utah",
-    metaTitle: "Long-Distance & Intercity Transport in Utah",
+    title: "Transport, Intercity & Long Distance Towing in Utah",
+    metaTitle: "Transport, Intercity & Long Distance Towing in Utah",
     metaDescription:
       "Long-distance, intercity and in-city flatbed transport for vehicles, equipment and specialty loads across Utah. Call (801) 900-3869 or send the transport form.",
     heroPhoto: "/images/photos/flatbed-lake-mountains.webp",
