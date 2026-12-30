@@ -3,13 +3,16 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { ArrowUpRight, Plus } from "@phosphor-icons/react/dist/ssr";
-import { business } from "@/lib/business";
-import { serviceRelated } from "@/lib/serviceContent";
+import { business, getCity } from "@/lib/business";
+import { serviceRelated, serviceCities } from "@/lib/serviceContent";
+import RichText from "@/components/ui/RichText";
 
 export default function ServiceBody({ service, content }) {
   const related = (serviceRelated[service.slug] || [])
     .map((slug) => business.services.find((item) => item.slug === slug))
     .filter(Boolean);
+
+  const cities = (serviceCities[service.slug] || []).map((slug) => getCity(slug)).filter(Boolean);
 
   return (
     <Section id="service-detail" tone="light">
@@ -18,7 +21,7 @@ export default function ServiceBody({ service, content }) {
           <div className="md:col-span-7">
             {content.intro.map((paragraph) => (
               <p key={paragraph} className="text-body text-black/80 [&+&]:mt-5">
-                {paragraph}
+                <RichText text={paragraph} />
               </p>
             ))}
 
@@ -44,7 +47,9 @@ export default function ServiceBody({ service, content }) {
               {content.notes.map((note) => (
                 <div key={note.title} className="border-t border-black/15 pt-6">
                   <h3 className="text-body font-black uppercase tracking-wide">{note.title}</h3>
-                  <p className="mt-3 text-body text-black/80">{note.text}</p>
+                  <p className="mt-3 text-body text-black/80">
+                    <RichText text={note.text} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -83,6 +88,31 @@ export default function ServiceBody({ service, content }) {
             <p className="mt-4 text-body-sm text-black/60">{content.bodyAlt}</p>
           </div>
         </div>
+
+        {cities.length > 0 && (
+          <div className="mt-16 border-t border-black/15 pt-8">
+            <h2 className="text-body font-black uppercase tracking-wide">Where we do this</h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {cities.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/service-areas/${city.slug}`}
+                  className="group flex items-center justify-between gap-4 rounded-panel border border-black/10 bg-paper px-5 py-4 text-body font-bold transition duration-200 hover:-translate-y-1 hover:border-black/20 hover:shadow-pill"
+                >
+                  <span className="min-w-0">
+                    {service.cardName} in {city.name}
+                  </span>
+                  <ArrowUpRight
+                    size={18}
+                    weight="bold"
+                    aria-hidden="true"
+                    className="shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-16 border-t border-black/15 pt-8">
           <h2 className="text-body font-black uppercase tracking-wide">Other services</h2>

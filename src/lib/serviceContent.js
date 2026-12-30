@@ -64,7 +64,7 @@ export const serviceContent = {
     bodyAlt: "Flatbed tow truck on the road with mountains behind it",
     intro: [
       "An electric car should not be towed with its wheels on the ground. Without power the motors cannot be isolated, the car will not roll freely, and dragging it can damage a drivetrain that costs more than the car is worth. Every EV we move goes on a flatbed, all four wheels off the road.",
-      "We transport electric and hybrid vehicles along the I-15 corridor, including cars that have lost power, will not shift into tow mode, or have been damaged at a wheel. Tell us the model and what the car is doing, and we will tell you how we plan to load it.",
+      "We transport electric and hybrid vehicles along the I-15 corridor, including cars that have lost power, will not shift into tow mode, or have been damaged at a wheel. If the car is a [luxury or performance model](/services/luxury-vintage) with low clearance or wide wheels, tell us as well so we bring the right ramps. Tell us the model and what the car is doing, and we will tell you how we plan to load it.",
     ],
     servicesHeading: "What EV towing covers",
     services: [
@@ -203,7 +203,7 @@ export const serviceContent = {
     bodyPhoto: "/images/photos/flatbed-mountains.webp",
     bodyAlt: "Service Towing Utah flatbed truck on a mountain road",
     intro: [
-      "Not every transport is an emergency. Sometimes a vehicle needs to get from a dealership in Draper to a buyer two counties away, a work truck has to move between two yards, or a piece of equipment needs a flatbed from one end of the valley to the other. That is where our long-distance and intercity transport service comes in.",
+      "Not every transport is an emergency. Sometimes a vehicle needs to get from a dealership in Draper to a buyer two counties away, a [work truck has to move between two yards](/services/commercial), or a piece of equipment needs a flatbed from one end of the valley to the other. That is where our long-distance and intercity transport service comes in.",
       "We plan the load around what is actually moving: weight, dimensions, whether it rolls or runs, and how much room we will have at pickup and delivery. Then we quote the run and schedule it. In-city, across the Wasatch Front, or on a long haul across Utah and into neighbouring states, the approach is the same: one dispatcher, one plan, and a driver who confirms before the truck moves.",
       "If you are not sure whether your load fits a flatbed, send the short form at the top of this page or call. Tell us what it is, roughly how much it weighs and where it is going, and we will tell you plainly whether we can move it.",
     ],
@@ -270,6 +270,16 @@ export const serviceRelated = {
   ev: ["luxury-vintage", "roadside-assistance", "transport"],
   commercial: ["transport", "roadside-assistance", "accident-recovery"],
   transport: ["commercial", "luxury-vintage", "ev"],
+};
+
+// City pages that should be linked from each service page.
+export const serviceCities = {
+  "accident-recovery": ["bluffdale", "draper"],
+  "roadside-assistance": ["bluffdale", "draper", "spanish-fork"],
+  "luxury-vintage": ["draper", "bluffdale", "spanish-fork"],
+  ev: ["draper", "bluffdale"],
+  commercial: ["bluffdale", "spanish-fork"],
+  transport: ["spanish-fork", "bluffdale"],
 };
 
 export { PHONE };

@@ -11,6 +11,14 @@ export const cityContent = {
     ],
     photo: "/images/photos/flatbed-job-site.webp",
     photoAlt: "Service Towing Utah flatbed parked at a job site in the south valley",
+    relatedServices: [
+      "accident-recovery",
+      "roadside-assistance",
+      "ev",
+      "luxury-vintage",
+      "commercial",
+      "transport",
+    ],
     servicesHeading: "What we handle in Bluffdale",
     services: [
       "Accident and emergency towing, including winch-outs and vehicle recovery",
@@ -48,6 +56,7 @@ export const cityContent = {
     ],
     photo: "/images/photos/tesla-flatbed.webp",
     photoAlt: "Red Tesla loaded on a flatbed tow truck with green straps",
+    relatedServices: ["luxury-vintage", "ev", "accident-recovery", "roadside-assistance"],
     servicesHeading: "What we handle in Draper",
     services: [
       "Luxury and EV flatbed towing",
@@ -85,6 +94,7 @@ export const cityContent = {
     ],
     photo: "/images/photos/vintage-truck-flatbed.webp",
     photoAlt: "Restored vintage truck secured on a Service Towing Utah flatbed",
+    relatedServices: ["transport", "luxury-vintage", "ev"],
     servicesHeading: "What we take on in Spanish Fork",
     services: [
       "High-end vehicles: luxury, exotic, performance and premium EV",

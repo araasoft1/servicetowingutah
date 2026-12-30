@@ -13,7 +13,11 @@ const orderedCities = [...business.cities].sort((a, b) => {
   return Number(Boolean(b.slug)) - Number(Boolean(a.slug));
 });
 
-export default function Locations({ heading = "Where we work" }) {
+export default function Locations({ heading = "Where we work", excludeSlug }) {
+  const listedCities = excludeSlug
+    ? orderedCities.filter((city) => city.slug !== excludeSlug)
+    : orderedCities;
+
   return (
     <Section
       id="locations"
@@ -37,7 +41,7 @@ export default function Locations({ heading = "Where we work" }) {
           </div>
 
           <ul className="border-t border-black/15 sm:grid sm:grid-cols-2 sm:gap-x-10">
-            {orderedCities.map((city) => (
+            {listedCities.map((city) => (
               <li key={city.name} className="border-b border-black/15">
                 {city.slug ? (
                   <Link

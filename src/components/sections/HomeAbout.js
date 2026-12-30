@@ -1,7 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { business } from "@/lib/business";
+
+const inlineLink =
+  "font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-2 hover:text-secondary";
 
 const points = [
   "Locally operated 2012-2027.",
@@ -94,6 +98,26 @@ export default function HomeAbout() {
                 </li>
               ))}
             </ul>
+
+            <p className="mt-5 text-body-sm text-black/75">
+              Read more about{" "}
+              <Link href="/services/accident-recovery" className={inlineLink}>
+                accident recovery
+              </Link>
+              ,{" "}
+              <Link href="/services/ev" className={inlineLink}>
+                EV towing
+              </Link>{" "}
+              and{" "}
+              <Link href="/services/transport" className={inlineLink}>
+                long-distance transport
+              </Link>
+              , or see the{" "}
+              <Link href="/locations" className={inlineLink}>
+                areas we serve
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </Container>

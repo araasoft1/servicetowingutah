@@ -55,7 +55,7 @@ export const accidentContent = {
     },
     {
       title: "Accident recovery service areas",
-      text: "We provide professional accident recovery and collision towing along the I-15 corridor from locations in Bluffdale and Spanish Fork. In Salt Lake County that includes Bluffdale, Draper, Riverton, Herriman, South Jordan, Sandy, Salt Lake City, Murray, Holladay and Cottonwood Heights. In Utah County it includes Lehi, Alpine, Highland, American Fork, Saratoga Springs, Pleasant Grove, Orem, Provo, Mapleton and Spanish Fork.",
+      text: "We provide professional accident recovery and collision towing along the I-15 corridor from locations in [Bluffdale](/service-areas/bluffdale) and [Spanish Fork](/service-areas/spanish-fork). In Salt Lake County that includes Bluffdale, [Draper](/service-areas/draper), Riverton, Herriman, South Jordan, Sandy, Salt Lake City, Murray, Holladay and Cottonwood Heights. In Utah County it includes Lehi, Alpine, Highland, American Fork, Saratoga Springs, Pleasant Grove, Orem, Provo, Mapleton and Spanish Fork.",
     },
   ],
   faqs: [

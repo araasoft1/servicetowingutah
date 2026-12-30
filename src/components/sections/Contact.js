@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChatCircleDots, Phone } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -26,6 +27,23 @@ export default function Contact() {
             <p className="mt-5 max-w-lg text-body-sm text-black/70">
               Call or text dispatch any hour, or send the quote request and we will get back to
               you.
+            </p>
+            <p className="mt-3 max-w-lg text-body-sm text-black/70">
+              Not sure what you need? See{" "}
+              <Link
+                href="/services"
+                className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-2 hover:text-secondary"
+              >
+                all towing services
+              </Link>{" "}
+              or check{" "}
+              <Link
+                href="/locations"
+                className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-2 hover:text-secondary"
+              >
+                where we work
+              </Link>
+              .
             </p>
 
             <a

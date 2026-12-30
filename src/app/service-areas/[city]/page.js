@@ -99,7 +99,7 @@ export default async function CityPage({ params }) {
       <CityHero title={content.title} image={content.photo} imageAlt={content.photoAlt} {...ctas[slug]} />
       <CityBody city={city} content={content} {...bodyPhotos[slug]} />
       <Services />
-      <Locations heading={`Towing around ${city.name}`} />
+      <Locations heading={`Towing around ${city.name}`} excludeSlug={city.slug} />
       {slug === "bluffdale" ? <MapSnapshot /> : null}
     </>
   );
