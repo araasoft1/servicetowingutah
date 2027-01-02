@@ -39,7 +39,7 @@ export const locationsArticle = {
     {
       type: "p",
       segments: [
-        "Luxury and performance cars are not difficult to tow because of their weight. They are difficult because of the small details. Low front lips, wide tyres, carbon trim, air suspension that settles when the ignition is off and electric cars that will not roll until they are put into a service or tow mode. We plan for those details before the truck arrives, so the first attempt at loading is usually the only attempt.",
+        "Luxury and performance cars are not difficult to tow because of their weight. They are difficult because of the small details. Low front lips, wide tires, carbon trim, air suspension that settles when the ignition is off and electric cars that will not roll until they are put into a service or tow mode. We plan for those details before the truck arrives, so the first attempt at loading is usually the only attempt.",
       ],
     },
     {

@@ -8,7 +8,7 @@ const inlineLink =
   "font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-2 hover:text-secondary";
 
 const points = [
-  "Locally operated 2012-2027.",
+  "Serving Utah since 2012.",
   "Professional flatbed towing and specialized accident recovery.",
   "Luxury and EV vehicle transportation.",
   "Insurance coordination for qualifying accident-related towing.",

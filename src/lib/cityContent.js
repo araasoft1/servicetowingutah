@@ -51,7 +51,7 @@ export const cityContent = {
   draper: {
     title: "Luxury, EV & Accident Towing in Draper, Utah",
     intro: [
-      "Draper is our busiest neighbouring market, and most of that work is a specific kind of vehicle: electric, all-wheel drive, lowered, or simply too valuable to drag onto a wheel-lift.",
+      "Draper is our busiest neighboring market, and most of that work is a specific kind of vehicle: electric, all-wheel drive, lowered, or simply too valuable to drag onto a wheel-lift.",
       "Every one of those goes on a flatbed. We strap at the wheels and photograph the vehicle before it moves, so the condition of a car is documented the same way whether it is headed to a dealership on State Street or a body shop across the valley.",
     ],
     photo: "/images/photos/tesla-flatbed.webp",

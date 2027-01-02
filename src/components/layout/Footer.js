@@ -83,7 +83,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-10 flex w-full max-w-[1400px] flex-col gap-4 border-t border-black/25 px-5 pt-6 text-body-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>
-          © 2012-2027 {business.legalName}
+          © 2012–{new Date().getFullYear()} {business.legalName}
         </p>
         <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/terms-of-service" className="hover:underline">

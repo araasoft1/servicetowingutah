@@ -14,7 +14,7 @@ const descriptions = {
     "Flatbed transport for luxury, classic and collector cars. Low-clearance loading and careful handling for vehicles that deserve extra care.",
   ev: "Flatbed-only transport for electric and hybrid vehicles. Dead batteries, no tow mode and wheel damage are handled with all four wheels off the road.",
   "roadside-assistance":
-    "Help at the roadside when the car cannot move itself. No-starts, lockouts, tyre damage and ditch winch-outs - we come out and move it safely.",
+    "Help at the roadside when the car cannot move itself. No-starts, lockouts, tire damage and ditch winch-outs - we come out and move it safely.",
   commercial:
     "Fleet moves and long-distance transport for businesses. Scheduled moves between sites, vans, pickups and box trucks with documentation for your records.",
   transport:

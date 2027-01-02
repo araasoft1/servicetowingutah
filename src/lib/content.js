@@ -40,7 +40,7 @@ export const servicesArticle = {
     {
       type: "p",
       segments: [
-        "A collision call is rarely just a tow. The vehicle may be blocking a lane, leaking fluid, or sitting at an angle that makes a straight pull unsafe. Our operators secure the scene first, then load. That means stabilising the vehicle, checking for hazards underneath, and choosing a loading direction that does not drag damaged suspension across the pavement.",
+        "A collision call is rarely just a tow. The vehicle may be blocking a lane, leaking fluid, or sitting at an angle that makes a straight pull unsafe. Our operators secure the scene first, then load. That means stabilizing the vehicle, checking for hazards underneath, and choosing a loading direction that does not drag damaged suspension across the pavement.",
       ],
     },
     {
@@ -55,7 +55,7 @@ export const servicesArticle = {
     {
       type: "p",
       segments: [
-        "Flatbed is the default for anything that should not have its wheels on the road while it is being moved: electric vehicles, performance cars, AWD and 4WD vehicles, and anything with damaged running gear. All four wheels leave the ground, the deck is strapped at the tyres rather than the frame, and the load is checked before the truck pulls away.",
+        "Flatbed is the default for anything that should not have its wheels on the road while it is being moved: electric vehicles, performance cars, AWD and 4WD vehicles, and anything with damaged running gear. All four wheels leave the ground, the deck is strapped at the tires rather than the frame, and the load is checked before the truck pulls away.",
       ],
     },
     {
@@ -70,13 +70,13 @@ export const servicesArticle = {
     {
       type: "p",
       segments: [
-        "Not every call needs a tow. A jump start, a tyre change or a lockout can get you moving again in minutes, and that is almost always the better outcome for you and for the vehicle. We carry the equipment for those jobs on the same trucks, so if the car turns out to be beyond help, we are already there with a flatbed.",
+        "Not every call needs a tow. A jump start, a tire change or a lockout can get you moving again in minutes, and that is almost always the better outcome for you and for the vehicle. We carry the equipment for those jobs on the same trucks, so if the car turns out to be beyond help, we are already there with a flatbed.",
       ],
     },
     {
       type: "p",
       segments: [
-        "Roadside work is where the middle of the night shows up most: commuters stranded after a late shift, drivers who hit something on the freeway, families with a car full of children and a flat tyre. We answer at 3 a.m. the same way we answer at 3 p.m. Details are on the ",
+        "Roadside work is where the middle of the night shows up most: commuters stranded after a late shift, drivers who hit something on the freeway, families with a car full of children and a flat tire. We answer at 3 a.m. the same way we answer at 3 p.m. Details are on the ",
         { text: "roadside assistance page", href: "/services/roadside-assistance" },
         ".",
       ],
@@ -108,7 +108,7 @@ export const servicesArticle = {
     {
       type: "p",
       segments: [
-        "Every vehicle is strapped at the wheels with ratchet straps, not hooked through a frame rail, and it is photographed before it moves. On flatbeds the deck is checked for debris, the ramps are aligned, and the load is re-checked after the first few hundred metres. On wheel-lift jobs the vehicle is lifted with the tow dolly and secured with safety chains in addition to the primary hold.",
+        "Every vehicle is strapped at the wheels with ratchet straps, not hooked through a frame rail, and it is photographed before it moves. On flatbeds the deck is checked for debris, the ramps are aligned, and the load is re-checked after the first few hundred meters. On wheel-lift jobs the vehicle is lifted with the tow dolly and secured with safety chains in addition to the primary hold.",
       ],
     },
     {

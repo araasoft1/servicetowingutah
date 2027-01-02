@@ -30,7 +30,7 @@ export const serviceContent = {
     notes: [
       {
         title: "What to tell us about the car",
-        text: "Year, make, model, and anything that changes how it loads: ride height, splitters, wheel size, a flat tyre, no keys, or a vehicle that will not roll. For a classic, say whether the paint is single-stage or original, and whether there are parts that must not be used as a tie-down point.",
+        text: "Year, make, model, and anything that changes how it loads: ride height, splitters, wheel size, a flat tire, no keys, or a vehicle that will not roll. For a classic, say whether the paint is single-stage or original, and whether there are parts that must not be used as a tie-down point.",
       },
       {
         title: "Loading without surprises",
@@ -70,7 +70,7 @@ export const serviceContent = {
     services: [
       "Electric and plug-in hybrid vehicles on a flatbed, always",
       "Cars with a dead battery that cannot enter tow mode",
-      "Vehicles with damaged wheels, tyres or suspension after debris or a pothole",
+      "Vehicles with damaged wheels, tires or suspension after debris or a pothole",
       "Pickups from home, a workplace car park or a charging station",
       "Delivery to a dealership, body shop or charging-capable address",
     ],
@@ -111,7 +111,7 @@ export const serviceContent = {
     bodyAlt: "Several vehicles loaded on flatbeds in a commercial lot",
     intro: [
       "When a work vehicle is down, the cost is not just the tow. It is the crew standing around and the jobs that do not get run. Fleets need a dispatcher who answers, a driver who arrives when scheduled, and paperwork that survives an audit.",
-      "We move pickups, vans, box trucks and specialty vehicles for businesses along the I-15 corridor and beyond, including scheduled moves between sites, dealerships and service shops, plus long-distance transport to other parts of Utah and neighbouring states.",
+      "We move pickups, vans, box trucks and specialty vehicles for businesses along the I-15 corridor and beyond, including scheduled moves between sites, dealerships and service shops, plus long-distance transport to other parts of Utah and neighboring states.",
     ],
     servicesHeading: "What fleet and long-distance work includes",
     services: [
@@ -162,7 +162,7 @@ export const serviceContent = {
     servicesHeading: "What roadside calls we take",
     services: [
       "Cars that will not start, including battery and ignition faults",
-      "Wheel and tyre damage that makes the car unsafe to drive",
+      "Wheel and tire damage that makes the car unsafe to drive",
       "Lockouts and key problems at home, work or a car park",
       "Winch-outs from a shoulder, verge or shallow ditch",
       "Vehicles that need moving off a road before a repair can be arranged",
@@ -204,7 +204,7 @@ export const serviceContent = {
     bodyAlt: "Service Towing Utah flatbed truck on a mountain road",
     intro: [
       "Not every transport is an emergency. Sometimes a vehicle needs to get from a dealership in Draper to a buyer two counties away, a [work truck has to move between two yards](/services/commercial), or a piece of equipment needs a flatbed from one end of the valley to the other. That is where our long-distance and intercity transport service comes in.",
-      "We plan the load around what is actually moving: weight, dimensions, whether it rolls or runs, and how much room we will have at pickup and delivery. Then we quote the run and schedule it. In-city, across the Wasatch Front, or on a long haul across Utah and into neighbouring states, the approach is the same: one dispatcher, one plan, and a driver who confirms before the truck moves.",
+      "We plan the load around what is actually moving: weight, dimensions, whether it rolls or runs, and how much room we will have at pickup and delivery. Then we quote the run and schedule it. In-city, across the Wasatch Front, or on a long haul across Utah and into neighboring states, the approach is the same: one dispatcher, one plan, and a driver who confirms before the truck moves.",
       "If you are not sure whether your load fits a flatbed, send the short form at the top of this page or call. Tell us what it is, roughly how much it weighs and where it is going, and we will tell you plainly whether we can move it.",
     ],
     servicesHeading: "What our transport service covers",
@@ -233,7 +233,7 @@ export const serviceContent = {
     faqs: [
       {
         q: "Do you transport vehicles long distance in Utah?",
-        a: "Yes. We handle in-city, intercity and long-haul vehicle transport across Utah and into neighbouring states. Send the load, pickup and drop-off or the approximate distance, and we will come back with a plan and quote.",
+        a: "Yes. We handle in-city, intercity and long-haul vehicle transport across Utah and into neighboring states. Send the load, pickup and drop-off or the approximate distance, and we will come back with a plan and quote.",
       },
       {
         q: "What can you haul besides vehicles?",
